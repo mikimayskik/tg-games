@@ -3,562 +3,474 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Игры</title>
+<title>Neon Casino</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   :root {
-    --bg: #17212b;
-    --panel: #232e3c;
-    --panel2: #2b3a4a;
-    --text: #ffffff;
-    --muted: #7d8b99;
-    --primary: #5288c1;
-    --primary2: #3a6ea5;
-    --danger: #e74c3c;
-    --success: #27ae60;
-    --cw: 60px;
-    --ch: 88px;
+    --bg: #0f172a;
+    --bg-gradient: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
+    --panel: rgba(30, 41, 59, 0.7);
+    --panel-border: rgba(255, 255, 255, 0.1);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #8b5cf6;
+    --primary-glow: rgba(139, 92, 246, 0.5);
+    --success: #10b981;
+    --danger: #ef4444;
+    --cw: 64px;
+    --ch: 94px;
   }
+
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  
   body {
     margin: 0; padding: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg); color: var(--text);
-    min-height: 100vh; user-select: none;
-    -webkit-user-select: none;
+    background: var(--bg);
+    background-image: var(--bg-gradient);
+    color: var(--text);
+    min-height: 100vh;
+    user-select: none; -webkit-user-select: none;
+    overflow-x: hidden;
   }
-  #app { padding: 12px; max-width: 500px; margin: 0 auto; padding-bottom: 40px; }
+
+  #app { padding: 16px; max-width: 500px; margin: 0 auto; padding-bottom: 40px; position: relative; }
+
+  /* Стеклянные панели */
+  .glass-panel {
+    background: var(--panel);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--panel-border);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
 
   .topbar {
-    display: flex; align-items: center; gap: 12px;
-    padding: 6px 0 16px; font-size: 15px;
-  }
-  .btn-icon {
-    background: var(--panel); color: var(--text); border: none;
-    width: 38px; height: 38px; border-radius: 50%;
-    font-size: 18px; cursor: pointer; flex-shrink: 0;
-  }
-  .btn-icon:active { opacity: 0.6; }
-
-  .menu { display: flex; flex-direction: column; gap: 12px; padding: 16px 0; }
-  .menu h1, .menu h2 { text-align: center; margin: 8px 0 16px; }
-  .balance {
-    text-align: center; padding: 14px;
-    background: var(--panel); border-radius: 12px; font-size: 16px;
-  }
-  .btn {
-    padding: 16px 20px; border: none; border-radius: 12px;
-    background: var(--panel); color: var(--text);
-    font-size: 16px; font-weight: 500; cursor: pointer;
-    transition: opacity 0.15s, transform 0.1s;
-  }
-  .btn:active { opacity: 0.7; transform: scale(0.98); }
-  .btn.primary { background: var(--primary); }
-  .btn:disabled { opacity: 0.35; cursor: not-allowed; }
-
-  .game { display: flex; flex-direction: column; gap: 14px; }
-  .hand-label {
-    font-size: 13px; color: var(--muted);
-    margin-bottom: 8px; display: flex; justify-content: space-between;
-  }
-  .cards { display: flex; gap: 4px; flex-wrap: wrap; min-height: var(--ch); }
-
-  .card {
-    width: var(--cw); height: var(--ch);
-    background: #fff; border-radius: 6px;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: space-between;
-    padding: 4px 6px; font-weight: 700;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.35);
-    animation: cardIn 0.2s ease-out;
-  }
-  @keyframes cardIn {
-    from { transform: scale(0.7) translateY(-10px); opacity: 0; }
-    to   { transform: scale(1) translateY(0); opacity: 1; }
-  }
-  .card.red { color: #d32f2f; }
-  .card.black { color: #1a1a1a; }
-  .card .rank { font-size: 15px; align-self: flex-start; line-height: 1; }
-  .card .suit { font-size: 24px; align-self: flex-end; line-height: 1; }
-  .card.back {
-    background: repeating-linear-gradient(45deg,
-      #5288c1, #5288c1 6px, #3a6ea5 6px, #3a6ea5 12px);
-  }
-
-  .card-wrapper { position: relative; }
-  .card-wrapper.disabled { opacity: 0.3; }
-  .card-wrapper.playable { cursor: pointer; }
-  .card-wrapper.playable .card {
-    box-shadow: 0 0 0 2px var(--primary), 0 2px 4px rgba(0,0,0,0.35);
-  }
-  .card-wrapper.playable:active .card { transform: scale(0.95); }
-
-  .table {
-    background: var(--panel); border-radius: 14px;
-    padding: 14px; min-height: 100px;
-    display: flex; gap: 10px; flex-wrap: wrap;
-    align-items: center; justify-content: center;
-  }
-  .pair { display: flex; gap: 2px; position: relative; }
-  .pair .card { width: 52px; height: 76px; }
-  .pair .card:nth-child(2) {
-    position: absolute; left: 26px; top: 4px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.5), -2px 0 3px rgba(0,0,0,0.3);
-  }
-  .pair .card .rank { font-size: 13px; }
-  .pair .card .suit { font-size: 18px; }
-  .empty-table { color: var(--muted); font-style: italic; }
-
-  .status {
-    text-align: center; padding: 10px;
-    font-weight: 500; color: var(--primary);
-    min-height: 20px;
-  }
-  .status.wait { color: var(--muted); }
-
-  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .actions .btn { flex: 1; min-width: 120px; }
-
-  .result {
-    text-align: center; padding: 14px;
-    background: var(--panel); border-radius: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px; margin-bottom: 16px;
     font-size: 16px; font-weight: 600;
   }
-  .result.win { background: rgba(39, 174, 96, 0.15); color: #4cd964; }
-  .result.lose { background: rgba(231, 76, 60, 0.15); color: #ff6b5b; }
+  
+  .btn-icon {
+    background: var(--panel); color: var(--text); border: 1px solid var(--panel-border);
+    width: 40px; height: 40px; border-radius: 12px;
+    font-size: 18px; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-icon:active { transform: scale(0.9); background: rgba(255,255,255,0.1); }
+
+  .menu { display: flex; flex-direction: column; gap: 16px; }
+  
+  .btn {
+    padding: 18px 20px; border: none; border-radius: 16px;
+    background: var(--panel); color: var(--text); border: 1px solid var(--panel-border);
+    font-size: 16px; font-weight: 600; cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative; overflow: hidden;
+  }
+  .btn:active { transform: scale(0.96); background: rgba(255,255,255,0.05); }
+  
+  .btn.primary {
+    background: linear-gradient(135deg, var(--primary), #6d28d9);
+    border-color: #a78bfa;
+    box-shadow: 0 4px 15px var(--primary-glow);
+  }
+  .btn.primary:active { box-shadow: 0 2px 5px var(--primary-glow); }
+
+  /* Игровой стол */
+  .game-table {
+    position: relative;
+    min-height: 160px;
+    border-radius: 24px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px; margin: 16px 0;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.5);
+  }
+  .game-table::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(139, 92, 246, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    border-radius: 24px;
+    pointer-events: none;
+  }
+
+  /* КАРТЫ 3D */
+  .card-container {
+    perspective: 1000px;
+    width: var(--cw); height: var(--ch);
+    margin: 0 2px;
+    transition: transform 0.3s;
+  }
+
+  .card-3d {
+    width: 100%; height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .card-3d.flipped { transform: rotateY(180deg); }
+
+  .card-face {
+    position: absolute;
+    width: 100%; height: 100%;
+    backface-visibility: hidden;
+    border-radius: 8px;
+    box-shadow: -2px 4px 10px rgba(0,0,0,0.5);
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 6px; font-weight: 800;
+  }
+
+  /* Лицо карты */
+  .card-front {
+    background: linear-gradient(135deg, #ffffff, #e2e8f0);
+    transform: rotateY(180deg); /* Изначально скрыто */
+  }
+  .card-front.red { color: #e11d48; }
+  .card-front.black { color: #0f172a; }
+  .card-front .rank { font-size: 16px; line-height: 1; }
+  .card-front .suit { font-size: 28px; line-height: 1; align-self: flex-end; }
+
+  /* Рубашка карты */
+  .card-back {
+    background: linear-gradient(45deg, #1e1b4b, #312e81);
+    border: 1px solid rgba(255,255,255,0.2);
+    transform: rotateY(0deg);
+  }
+  .card-back::after {
+    content: '🂠';
+    font-size: 36px;
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* Анимации появления */
+  .anim-deal { animation: deal 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+  @keyframes deal {
+    from { opacity: 0; transform: translateY(-100px) scale(0.5) rotate(-15deg); }
+    to { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+  }
+
+  /* Подсветка играбельных карт */
+  .card-container.playable { cursor: pointer; }
+  .card-container.playable .card-front {
+    box-shadow: 0 0 15px var(--primary), inset 0 0 10px var(--primary-glow);
+    border: 1px solid var(--primary);
+  }
+  .card-container.playable:active { transform: translateY(-10px) scale(0.95); }
+
+  .hand { display: flex; flex-wrap: wrap; gap: 4px; min-height: var(--ch); align-items: center; }
+  
+  .row-info {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; color: var(--muted); font-weight: 600;
+    padding: 0 4px; margin-bottom: 4px;
+  }
+  .score-badge {
+    background: var(--panel); padding: 2px 8px; border-radius: 10px;
+    color: var(--text);
+  }
+
+  /* Результат */
+  .result-overlay {
+    text-align: center; padding: 20px;
+    border-radius: 16px; margin-top: 16px;
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  
+  .result-overlay.win { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399; }
+  .result-overlay.lose { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #f87171; }
 
   .toast {
-    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-    background: rgba(0,0,0,0.85); color: #fff;
-    padding: 12px 20px; border-radius: 10px;
-    font-size: 14px; z-index: 1000;
-    animation: toastIn 0.2s ease-out;
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+    background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 12px 24px; border-radius: 30px;
+    font-size: 14px; font-weight: 600; z-index: 1000;
+    animation: slideUp 0.3s ease-out;
   }
-  @keyframes toastIn {
-    from { opacity: 0; transform: translate(-50%, 10px); }
-    to   { opacity: 1; transform: translate(-50%, 0); }
-  }
+  @keyframes slideUp { from { opacity: 0; transform: translate(-50%, 20px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
 </style>
 </head>
 <body>
 <div id="app"></div>
 
 <script>
-// =========================================================
-//  TELEGRAM SDK
-// =========================================================
+// ==========================================
+// TELEGRAM SDK
+// ==========================================
 let tg;
 try {
   tg = window.Telegram.WebApp;
-  tg.ready();
-  tg.expand();
+  tg.ready(); tg.expand();
+  tg.setHeaderColor('#0f172a');
+  tg.setBackgroundColor('#0f172a');
 } catch (e) {
-  tg = {
-    ready: () => {},
-    expand: () => {},
-    showAlert: (m) => alert(m),
-    HapticFeedback: { impactOccurred: () => {} },
-  };
+  tg = { ready: () => {}, expand: () => {}, showAlert: alert, HapticFeedback: { impactOccurred: () => {} } };
 }
 
-function haptic(style = 'light') {
-  try { tg.HapticFeedback.impactOccurred(style); } catch (e) {}
-}
-
+function haptic(style = 'light') { try { tg.HapticFeedback.impactOccurred(style); } catch (e) {} }
 function notify(msg) {
   haptic('medium');
   const el = document.createElement('div');
-  el.className = 'toast';
-  el.textContent = msg;
+  el.className = 'toast'; el.textContent = msg;
   document.body.appendChild(el);
-  setTimeout(() => el.remove(), 1800);
+  setTimeout(() => el.remove(), 2000);
 }
 
-// =========================================================
-//  STATE
-// =========================================================
-function loadBalance() {
-  try {
-    const v = parseInt(localStorage.getItem('balance'));
-    return isNaN(v) ? 1000 : v;
-  } catch (e) { return 1000; }
-}
-function saveBalance() {
-  try { localStorage.setItem('balance', String(S.balance)); } catch (e) {}
-}
-
+// ==========================================
+// STATE
+// ==========================================
 const S = {
   screen: 'menu',
-  balance: loadBalance(),
+  balance: parseInt(localStorage.getItem('balance')) || 1000,
   bj: null,
   dk: null,
 };
 
-// =========================================================
-//  CARDS
-// =========================================================
+function saveBalance() { localStorage.setItem('balance', String(S.balance)); }
+
+// ==========================================
+// CARDS & LOGIC (Без изменений в математике)
+// ==========================================
 const SUITS = ['♠', '♥', '♦', '♣'];
 const RANKS_36 = ['6','7','8','9','10','J','Q','K','A'];
 const RANKS_52 = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
 const RV = { '6':6,'7':7,'8':8,'9':9,'10':10,'J':11,'Q':12,'K':13,'A':14 };
 
-function shuffle(a) {
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-function makeDeck(ranks) {
-  const d = [];
-  for (const s of SUITS) for (const r of ranks) d.push({ r, s });
-  return shuffle(d);
-}
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function makeDeck(ranks) { const d = []; for (const s of SUITS) for (const r of ranks) d.push({ r, s }); return shuffle(d); }
 function suitIsRed(s) { return s === '♥' || s === '♦'; }
-function cardEl(card, hidden = false) {
-  if (hidden) return '<div class="card back"></div>';
-  const cls = suitIsRed(card.s) ? 'red' : 'black';
-  return `<div class="card ${cls}"><span class="rank">${card.r}</span><span class="suit">${card.s}</span></div>`;
+
+// НОВАЯ ОТРИСОВКА КАРТЫ (3D)
+function cardEl(card, isHidden = false, isPlayable = false, onClick = '') {
+  const colorCls = suitIsRed(card.s) ? 'red' : 'black';
+  const playCls = isPlayable ? 'playable' : '';
+  const clickAttr = isPlayable ? `onclick="${onClick}"` : '';
+  
+  // Если карта скрыта (рубашка сверху), то flipped не добавляем. Если открыта - добавляем flipped
+  const flipCls = isHidden ? '' : 'flipped';
+
+  return `
+    <div class="card-container anim-deal ${playCls}" ${clickAttr}>
+      <div class="card-3d ${flipCls}">
+        <div class="card-face card-back"></div>
+        <div class="card-face card-front ${colorCls}">
+          <span class="rank">${card.r}</span>
+          <span class="suit">${card.s}</span>
+        </div>
+      </div>
+    </div>
+  `;
 }
 
-// =========================================================
-//  BLACKJACK
-// =========================================================
-function bjValue(hand) {
-  let total = 0, aces = 0;
-  for (const c of hand) {
-    if (c.r === 'A') { total += 11; aces++; }
-    else if (['J','Q','K'].includes(c.r)) total += 10;
-    else total += parseInt(c.r);
-  }
-  while (total > 21 && aces) { total -= 10; aces--; }
-  return total;
-}
+// ==========================================
+// BLACKJACK
+// ==========================================
+function bjValue(hand) { let t = 0, a = 0; for (const c of hand) { if (c.r === 'A') { t += 11; a++; } else if (['J','Q','K'].includes(c.r)) t += 10; else t += parseInt(c.r); } while (t > 21 && a) { t -= 10; a--; } return t; }
 function bjIsBJ(hand) { return hand.length === 2 && bjValue(hand) === 21; }
 
 function bjStart(bet) {
-  if (bet <= 0) { notify('Нет средств'); return; }
-  if (bet > S.balance) { notify('Недостаточно средств'); return; }
-
-  S.balance -= bet;
-  const deck = makeDeck(RANKS_52);
-  const player = [deck.pop(), deck.pop()];
-  const dealer = [deck.pop(), deck.pop()];
-  S.bj = { deck, player, dealer, bet, over: false, hideDealer: true, result: '' };
-
-  if (bjIsBJ(player)) {
-    S.bj.hideDealer = false;
-    S.bj.over = true;
-    if (bjIsBJ(dealer)) {
-      S.balance += bet;
-      S.bj.result = '🤝 У обоих блекджек — ничья';
-    } else {
-      S.balance += Math.floor(bet * 2.5);
-      S.bj.result = '🎉 Блекджек! Выплата 3:2';
-    }
+  if (bet <= 0 || bet > S.balance) return notify('Ошибка ставки');
+  S.balance -= bet; const deck = makeDeck(RANKS_52);
+  S.bj = { deck, player: [deck.pop(), deck.pop()], dealer: [deck.pop(), deck.pop()], bet, over: false, hideDealer: true, result: '' };
+  
+  if (bjIsBJ(S.bj.player)) {
+    S.bj.hideDealer = false; S.bj.over = true;
+    if (bjIsBJ(S.bj.dealer)) { S.balance += bet; S.bj.result = 'Ничья (Блекджек)'; }
+    else { S.balance += Math.floor(bet * 2.5); S.bj.result = 'Блекджек! Выплата 3:2'; }
   }
-  saveBalance();
-  haptic('medium');
-  render();
+  saveBalance(); haptic('heavy'); render();
 }
 
 function bjHit() {
-  const g = S.bj;
-  if (!g || g.over) return;
-  g.player.push(g.deck.pop());
-  haptic('light');
-  const v = bjValue(g.player);
-  if (v >= 21) bjFinish();
-  else render();
+  if (!S.bj || S.bj.over) return;
+  S.bj.player.push(S.bj.deck.pop()); haptic('light');
+  if (bjValue(S.bj.player) >= 21) bjFinish(); else render();
 }
 
-function bjStand() {
-  if (!S.bj || S.bj.over) return;
-  haptic('light');
-  bjFinish();
-}
+function bjStand() { if (S.bj && !S.bj.over) { haptic('light'); bjFinish(); } }
 
 function bjFinish() {
-  const g = S.bj;
-  g.hideDealer = false;
+  const g = S.bj; g.hideDealer = false;
   while (bjValue(g.dealer) < 17) g.dealer.push(g.deck.pop());
-
   const pv = bjValue(g.player), dv = bjValue(g.dealer);
-  const pbj = bjIsBJ(g.player), dbj = bjIsBJ(g.dealer);
-
-  if (pv > 21) g.result = '❌ Перебор — вы проиграли';
-  else if (pbj && !dbj) { S.balance += Math.floor(g.bet * 2.5); g.result = '🎉 Блекджек!'; }
-  else if (dbj && !pbj) g.result = '❌ У дилера блекджек';
-  else if (pbj && dbj) { S.balance += g.bet; g.result = '🤝 Ничья'; }
-  else if (dv > 21) { S.balance += g.bet * 2; g.result = '🎉 Дилер перебрал — вы выиграли!'; }
-  else if (pv > dv) { S.balance += g.bet * 2; g.result = '🎉 Вы выиграли!'; }
-  else if (pv < dv) g.result = '❌ Вы проиграли';
-  else { S.balance += g.bet; g.result = '🤝 Ничья'; }
-
-  g.over = true;
-  saveBalance();
-  render();
+  
+  if (pv > 21) g.result = 'Перебор. Вы проиграли';
+  else if (bjIsBJ(g.player) && !bjIsBJ(g.dealer)) { S.balance += Math.floor(g.bet * 2.5); g.result = 'Блекджек!'; }
+  else if (bjIsBJ(g.dealer) && !bjIsBJ(g.player)) g.result = 'Блекджек у дилера';
+  else if (dv > 21 || pv > dv) { S.balance += g.bet * 2; g.result = 'Вы выиграли!'; }
+  else if (pv < dv) g.result = 'Вы проиграли';
+  else { S.balance += g.bet; g.result = 'Ничья'; }
+  
+  g.over = true; saveBalance(); haptic(g.result.includes('выиграли') || g.result.includes('Блекджек!') ? 'heavy' : 'rigid'); render();
 }
 
-// =========================================================
-//  DURAK (1 на 1 с ботом)
-// =========================================================
+// ==========================================
+// DURAK
+// ==========================================
 function dkNew() {
-  const deck = makeDeck(RANKS_36);
-  const trumpCard = deck[deck.length - 1];
-  const trump = trumpCard.s;
-  const player = [deck.pop(), deck.pop(), deck.pop(), deck.pop(), deck.pop(), deck.pop()];
-  const bot    = [deck.pop(), deck.pop(), deck.pop(), deck.pop(), deck.pop(), deck.pop()];
-
+  const deck = makeDeck(RANKS_36); const trumpCard = deck[deck.length - 1]; const trump = trumpCard.s;
+  const player = deck.splice(-6); const bot = deck.splice(-6);
   const pt = player.filter(c => c.s === trump).map(c => RV[c.r]).sort((a,b)=>a-b)[0] ?? 99;
   const bt = bot.filter(c => c.s === trump).map(c => RV[c.r]).sort((a,b)=>a-b)[0] ?? 99;
   const attacker = pt <= bt ? 'player' : 'bot';
-  const defender = attacker === 'player' ? 'bot' : 'player';
-
-  return {
-    deck, trump, trumpCard, player, bot,
-    table: [], attacker, defender,
-    phase: 'attack', lastAction: '',
-    over: false, winner: '',
-  };
+  return { deck, trump, trumpCard, player, bot, table: [], attacker, defender: attacker === 'player' ? 'bot' : 'player', phase: 'attack', over: false, winner: '' };
 }
 
-function dkCanBeat(atk, def, trump) {
-  if (atk.s === def.s) return RV[def.r] > RV[atk.r];
-  return def.s === trump;
-}
-function dkCanThrow(card, table, defenderCount) {
-  if (table.length >= 6) return false;
-  if (defenderCount <= 0) return false;
+function dkCanBeat(atk, def, trump) { if (atk.s === def.s) return RV[def.r] > RV[atk.r]; return def.s === trump; }
+function dkCanThrow(card, table, defCount) {
+  if (table.length >= 6 || defCount <= 0) return false;
   if (!table.length) return true;
-  const ranks = new Set();
-  for (const p of table) { ranks.add(p.atk.r); if (p.def) ranks.add(p.def.r); }
+  const ranks = new Set(); for (const p of table) { ranks.add(p.atk.r); if (p.def) ranks.add(p.def.r); }
   return ranks.has(card.r);
 }
 function dkFirstUnbeaten(table) { return table.find(p => !p.def) || null; }
-function dkAllBeaten(table)     { return table.every(p => p.def); }
-
-function dkDraw(state) {
-  for (const pid of [state.attacker, state.defender]) {
-    while (state[pid].length < 6 && state.deck.length) {
-      state[pid].push(state.deck.pop());
-    }
-  }
-}
-function dkCheckWin(state) {
-  if (state.deck.length) return null;
-  if (!state.player.length) return 'player';
-  if (!state.bot.length)    return 'bot';
-  return null;
-}
+function dkAllBeaten(table) { return table.every(p => p.def); }
+function dkDraw(state) { for (const pid of [state.attacker, state.defender]) { while (state[pid].length < 6 && state.deck.length) state[pid].push(state.deck.pop()); } }
+function dkCheckWin(state) { if (state.deck.length) return null; if (!state.player.length) return 'player'; if (!state.bot.length) return 'bot'; return null; }
 
 function dkPlayerAttack(idx) {
-  const g = S.dk;
-  const card = g.player[idx];
-  if (!card) return;
-  if (!dkCanThrow(card, g.table, g.bot.length)) return;
-  haptic('medium');
-  g.player.splice(idx, 1);
-  g.table.push({ atk: card, def: null });
-  g.phase = 'defend';
-  g.lastAction = `Вы: ${card.r}${card.s}`;
-  runBot();
-  render();
+  const g = S.dk; const card = g.player[idx];
+  if (!card || !dkCanThrow(card, g.table, g.bot.length)) return;
+  haptic('medium'); g.player.splice(idx, 1); g.table.push({ atk: card, def: null }); g.phase = 'defend'; runBot(); render();
 }
 
 function dkPlayerDefend(idx) {
-  const g = S.dk;
-  const unb = dkFirstUnbeaten(g.table);
-  if (!unb) return;
-  const card = g.player[idx];
+  const g = S.dk; const unb = dkFirstUnbeaten(g.table);
+  if (!unb) return; const card = g.player[idx];
   if (!card || !dkCanBeat(unb.atk, card, g.trump)) return;
-  haptic('medium');
-  g.player.splice(idx, 1);
-  unb.def = card;
-  g.lastAction = `Вы отбились: ${card.r}${card.s}`;
+  haptic('medium'); g.player.splice(idx, 1); unb.def = card;
   if (!dkFirstUnbeaten(g.table)) g.phase = 'attack';
-  runBot();
-  render();
+  runBot(); render();
 }
 
 function dkPlayerTake() {
-  const g = S.dk;
-  if (g.phase !== 'defend') return;
-  haptic('heavy');
-  for (const p of g.table) {
-    g.player.push(p.atk);
-    if (p.def) g.player.push(p.def);
-  }
-  g.table = [];
-  g.phase = 'attack';
-  g.lastAction = 'Вы взяли карты';
-  dkDraw(g);
-  runBot();
-  render();
+  const g = S.dk; if (g.phase !== 'defend') return;
+  haptic('heavy'); for (const p of g.table) { g.player.push(p.atk); if (p.def) g.player.push(p.def); }
+  g.table = []; g.phase = 'attack'; dkDraw(g); runBot(); render();
 }
 
 function dkPlayerBito() {
-  const g = S.dk;
-  if (!dkAllBeaten(g.table)) return;
-  haptic('light');
-  g.table = [];
-  [g.attacker, g.defender] = [g.defender, g.attacker];
-  g.lastAction = 'Бито';
-  dkDraw(g);
-  runBot();
-  render();
+  const g = S.dk; if (!dkAllBeaten(g.table)) return;
+  haptic('light'); g.table = []; [g.attacker, g.defender] = [g.defender, g.attacker];
+  dkDraw(g); runBot(); render();
 }
 
 function botThrow(g) {
   const cands = g.bot.filter(c => dkCanThrow(c, g.table, g.player.length));
   if (!cands.length) return false;
-  const nonTrump = cands.filter(c => c.s !== g.trump);
-  const pool = nonTrump.length ? nonTrump : cands;
+  const nonTrump = cands.filter(c => c.s !== g.trump); const pool = nonTrump.length ? nonTrump : cands;
   const best = pool.reduce((a, b) => RV[a.r] <= RV[b.r] ? a : b);
   if (g.table.length && RV[best.r] >= 12) return false;
-  g.bot.splice(g.bot.indexOf(best), 1);
-  g.table.push({ atk: best, def: null });
-  g.phase = 'defend';
-  g.lastAction = `Бот: ${best.r}${best.s}`;
-  return true;
+  g.bot.splice(g.bot.indexOf(best), 1); g.table.push({ atk: best, def: null }); g.phase = 'defend'; return true;
 }
 
 function botDefend(g) {
-  const unb = dkFirstUnbeaten(g.table);
-  if (!unb) return;
+  const unb = dkFirstUnbeaten(g.table); if (!unb) return;
   const valid = g.bot.filter(c => dkCanBeat(unb.atk, c, g.trump));
   if (!valid.length) {
-    for (const p of g.table) {
-      g.bot.push(p.atk);
-      if (p.def) g.bot.push(p.def);
-    }
-    g.table = [];
-    g.phase = 'attack';
-    g.lastAction = 'Бот взял карты';
-    dkDraw(g);
-    return;
+    for (const p of g.table) { g.bot.push(p.atk); if (p.def) g.bot.push(p.def); }
+    g.table = []; g.phase = 'attack'; dkDraw(g); return;
   }
-  const nonTrump = valid.filter(c => c.s !== g.trump);
-  const pool = nonTrump.length ? nonTrump : valid;
+  const nonTrump = valid.filter(c => c.s !== g.trump); const pool = nonTrump.length ? nonTrump : valid;
   const best = pool.reduce((a, b) => RV[a.r] <= RV[b.r] ? a : b);
-  g.bot.splice(g.bot.indexOf(best), 1);
-  unb.def = best;
-  g.lastAction = `Бот отбился: ${best.r}${best.s}`;
+  g.bot.splice(g.bot.indexOf(best), 1); unb.def = best;
   if (!dkFirstUnbeaten(g.table)) g.phase = 'attack';
 }
 
 function runBot() {
-  const g = S.dk;
-  let safety = 100;
+  const g = S.dk; let safety = 100;
   while (safety-- > 0) {
-    const w = dkCheckWin(g);
-    if (w) { g.over = true; g.winner = w; return; }
-
+    const w = dkCheckWin(g); if (w) { g.over = true; g.winner = w; return; }
     if (g.attacker === 'player' && g.phase === 'attack') return;
     if (g.defender === 'player' && g.phase === 'defend') return;
-
     if (g.phase === 'attack' && g.attacker === 'bot') {
-      if (!botThrow(g)) {
-        g.table = [];
-        [g.attacker, g.defender] = [g.defender, g.attacker];
-        g.lastAction = 'Бот: Бито';
-        dkDraw(g);
-      }
-    } else if (g.phase === 'defend' && g.defender === 'bot') {
-      botDefend(g);
-    }
+      if (!botThrow(g)) { g.table = []; [g.attacker, g.defender] = [g.defender, g.attacker]; dkDraw(g); }
+    } else if (g.phase === 'defend' && g.defender === 'bot') botDefend(g);
   }
 }
 
-// =========================================================
-//  NAVIGATION
-// =========================================================
-function goMenu() { S.screen = 'menu'; render(); }
-function openBJ() { S.screen = 'bj'; S.bj = null; render(); }
+// ==========================================
+// NAVIGATION & RENDER
+// ==========================================
+function goMenu() { S.screen = 'menu'; S.bj = null; S.dk = null; render(); }
+function openBJ() { S.screen = 'bj'; render(); }
 function openDK() { S.screen = 'dk'; S.dk = dkNew(); render(); }
-function resetBalance() {
-  S.balance = 1000; saveBalance();
-  notify('Баланс сброшен: 1000');
-  render();
-}
 
-// =========================================================
-//  RENDER
-// =========================================================
 function render() {
   const app = document.getElementById('app');
-  if      (S.screen === 'menu') app.innerHTML = renderMenu();
-  else if (S.screen === 'bj')   app.innerHTML = renderBJ();
-  else if (S.screen === 'dk')   app.innerHTML = renderDK();
+  let html = '';
+  if (S.screen === 'menu') html = renderMenu();
+  else if (S.screen === 'bj') html = renderBJ();
+  else if (S.screen === 'dk') html = renderDK();
+  app.innerHTML = html;
 }
 
 function renderMenu() {
   return `
-    <div class="menu">
-      <h1>🎮 Игры</h1>
-      <div class="balance">💰 Баланс: <b>${S.balance}</b></div>
+    <div class="menu" style="margin-top: 40px;">
+      <h1 style="text-align:center; font-size: 28px; margin-bottom: 0;">NEON 🎰</h1>
+      <p style="text-align:center; color:var(--muted); margin-bottom: 24px;">Выбери игру</p>
+      <div class="glass-panel" style="padding: 16px; text-align:center; margin-bottom: 16px;">
+        <span style="color:var(--muted);">Баланс</span><br>
+        <b style="font-size: 28px; color: #34d399;">💰 ${S.balance}</b>
+      </div>
       <button class="btn primary" onclick="openBJ()">🎰 Блекджек</button>
-      <button class="btn primary" onclick="openDK()">🃏 Дурак (с ботом)</button>
-      <button class="btn" onclick="resetBalance()">🔄 Сбросить баланс</button>
-    </div>
-  `;
-}
-
-function renderBJBet() {
-  const bets = [100, 500, 1000];
-  return `
-    <div class="topbar">
-      <button class="btn-icon" onclick="goMenu()">←</button>
-      <span>🎰 Блекджек · 💰 ${S.balance}</span>
-    </div>
-    <div class="menu">
-      <h2>Выбери ставку</h2>
-      ${bets.map(b => `
-        <button class="btn ${S.balance >= b ? 'primary' : ''}"
-                ${S.balance < b ? 'disabled' : ''}
-                onclick="bjStart(${b})">${b}</button>
-      `).join('')}
-      <button class="btn ${S.balance > 0 ? 'primary' : ''}"
-              ${S.balance <= 0 ? 'disabled' : ''}
-              onclick="bjStart(${S.balance})">💰 Всё (${S.balance})</button>
+      <button class="btn primary" onclick="openDK()">🃏 Дурак</button>
+      <button class="btn" style="margin-top: 16px; font-size: 14px;" onclick="S.balance=1000;saveBalance();render()">Сбросить баланс</button>
     </div>
   `;
 }
 
 function renderBJ() {
-  if (!S.bj) return renderBJBet();
   const g = S.bj;
-  const pv = bjValue(g.player);
-  const dv = g.hideDealer ? '?' : bjValue(g.dealer);
+  if (!g) return `
+    <div class="topbar glass-panel">
+      <button class="btn-icon" onclick="goMenu()">←</button>
+      <span>Блекджек</span><span>💰 ${S.balance}</span>
+    </div>
+    <div class="menu">
+      <h2 style="text-align:center; font-size:18px;">Выбери ставку</h2>
+      <button class="btn primary" onclick="bjStart(100)">100</button>
+      <button class="btn primary" onclick="bjStart(500)">500</button>
+      <button class="btn primary" onclick="bjStart(${S.balance})">Ва-банк (${S.balance})</button>
+    </div>
+  `;
 
-  let resultCls = '';
-  if (g.result) {
-    if (g.result.includes('🎉')) resultCls = 'win';
-    else if (g.result.includes('❌')) resultCls = 'lose';
-  }
+  const pv = bjValue(g.player), dv = g.hideDealer ? '?' : bjValue(g.dealer);
+  let resultHtml = g.result ? `<div class="result-overlay ${g.result.includes('выиграли') || g.result.includes('Блекджек!') ? 'win' : 'lose'}">${g.result}</div>` : '';
 
   return `
-    <div class="topbar">
+    <div class="topbar glass-panel">
       <button class="btn-icon" onclick="goMenu()">←</button>
-      <span>🎰 Блекджек · 💰 ${S.balance}</span>
+      <span>Блекджек</span><span>💰 ${S.balance}</span>
     </div>
-    <div class="game">
-      <div class="hand">
-        <div class="hand-label"><span>🤖 Дилер</span><span>${dv}</span></div>
-        <div class="cards">${g.dealer.map((c,i) => cardEl(c, g.hideDealer && i===1)).join('')}</div>
+    
+    <div class="game-table" style="flex-direction: column;">
+      <div style="width: 100%; margin-bottom: 20px;">
+        <div class="row-info"><span>🤖 Дилер</span><span class="score-badge">${dv}</span></div>
+        <div class="hand">${g.dealer.map((c,i) => cardEl(c, g.hideDealer && i===1)).join('')}</div>
       </div>
-      <div class="hand">
-        <div class="hand-label"><span>👤 Вы</span><span>${pv}</span></div>
-        <div class="cards">${g.player.map(c => cardEl(c)).join('')}</div>
+      
+      <div style="width: 100%;">
+        <div class="row-info"><span>👤 Вы</span><span class="score-badge">${pv}</span></div>
+        <div class="hand">${g.player.map(c => cardEl(c)).join('')}</div>
       </div>
-      ${g.result ? `<div class="result ${resultCls}">${g.result}</div>` : ''}
-      <div class="actions">
-        ${g.over
-          ? `<button class="btn primary" onclick="bjStart(${g.bet})">🔄 Ещё (${g.bet})</button>
-             <button class="btn" onclick="S.bj=null;render()">💵 Другая ставка</button>`
-          : `<button class="btn primary" onclick="bjHit()">🃏 Взять</button>
-             <button class="btn" onclick="bjStand()">✋ Хватит</button>`}
-      </div>
+    </div>
+
+    ${resultHtml}
+
+    <div class="actions" style="display:flex; gap:10px; margin-top:20px;">
+      ${g.over 
+        ? `<button class="btn primary" style="flex:1" onclick="bjStart(${g.bet})">🔄 Ещё (${g.bet})</button>
+           <button class="btn" style="flex:1" onclick="S.bj=null;render()">💵 Ставка</button>`
+        : `<button class="btn primary" style="flex:1; background:linear-gradient(135deg, #10b981, #059669); border-color:#34d399;" onclick="bjHit()">🃏 Взять</button>
+           <button class="btn primary" style="flex:1; background:linear-gradient(135deg, #ef4444, #b91c1c); border-color:#f87171;" onclick="bjStand()">✋ Хватит</button>`}
     </div>
   `;
 }
@@ -568,16 +480,13 @@ function renderDK() {
   if (g.over) {
     const win = g.winner === 'player';
     return `
-      <div class="topbar">
-        <button class="btn-icon" onclick="goMenu()">←</button>
-        <span>🃏 Дурак</span>
-      </div>
-      <div class="menu">
-        <div class="result ${win ? 'win' : 'lose'}">
+      <div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>Дурак</span></div>
+      <div class="menu" style="margin-top: 40px;">
+        <div class="result-overlay ${win ? 'win' : 'lose'}" style="font-size: 24px;">
           ${win ? '🏆 Вы победили!' : '🤖 Бот победил'}
         </div>
-        <button class="btn primary" onclick="openDK()">🔄 Ещё раз</button>
-        <button class="btn" onclick="goMenu()">⬅️ В меню</button>
+        <button class="btn primary" onclick="openDK()">Играть снова</button>
+        <button class="btn" onclick="goMenu()">В меню</button>
       </div>
     `;
   }
@@ -587,48 +496,44 @@ function renderDK() {
 
   let handCards = g.player.map((c, i) => {
     let playable = false;
-    if (isMyAttack) {
-      playable = dkCanThrow(c, g.table, g.bot.length);
-    } else if (isMyDefend) {
-      const unb = dkFirstUnbeaten(g.table);
-      playable = unb && dkCanBeat(unb.atk, c, g.trump);
-    }
-    const cls = playable ? 'playable' : 'disabled';
-    const onclick = playable ? `onclick="dkCardClick(${i})"` : '';
-    return `<div class="card-wrapper ${cls}" ${onclick}>${cardEl(c)}</div>`;
+    if (isMyAttack) playable = dkCanThrow(c, g.table, g.bot.length);
+    else if (isMyDefend) { const unb = dkFirstUnbeaten(g.table); playable = unb && dkCanBeat(unb.atk, c, g.trump); }
+    return cardEl(c, false, playable, `dkCardClick(${i})`);
   }).join('');
 
   const tableHtml = g.table.length
-    ? g.table.map(p => `<div class="pair">${cardEl(p.atk)}${p.def ? cardEl(p.def) : ''}</div>`).join('')
-    : '<div class="empty-table">Стол пуст</div>';
-
-  let statusHtml = '';
-  if (isMyAttack) statusHtml = '✋ Ваш ход — атакуйте или подкиньте';
-  else if (isMyDefend) statusHtml = '✋ Ваш ход — отбейтесь или возьмите';
-  else statusHtml = '<span class="wait">⏳ Ход бота...</span>';
-
-  const trumpCls = suitIsRed(g.trump) ? 'red' : '';
+    ? g.table.map(p => `
+        <div class="card-container" style="margin-right: 16px;">
+          ${cardEl(p.atk)}
+          ${p.def ? `<div style="position:absolute; top:10px; left:10px;">${cardEl(p.def)}</div>` : ''}
+        </div>`).join('')
+    : '<div style="color:var(--muted); font-weight:600; font-style:italic;">Стол пуст</div>';
 
   return `
-    <div class="topbar">
+    <div class="topbar glass-panel">
       <button class="btn-icon" onclick="goMenu()">←</button>
-      <span>🃏 Дурак · Козырь: <b class="${trumpCls}">${g.trump}</b> · Колода: ${g.deck.length}</span>
+      <span>Козырь: <b class="${suitIsRed(g.trump) ? 'red' : ''}" style="color:${suitIsRed(g.trump)?'#f87171':'#fff'}">${g.trump}</b></span>
+      <span style="font-size:13px; color:var(--muted)">Колода: ${g.deck.length}</span>
     </div>
-    <div class="game">
-      <div class="hand">
-        <div class="hand-label"><span>🤖 Бот</span><span>${g.bot.length} карт</span></div>
-      </div>
-      <div class="table">${tableHtml}</div>
-      <div class="status">${statusHtml}</div>
-      <div class="hand">
-        <div class="hand-label"><span>👤 Вы</span><span>${g.player.length} карт</span></div>
-        <div class="cards">${handCards}</div>
-      </div>
-      <div class="actions">
-        ${isMyDefend ? `<button class="btn primary" onclick="dkPlayerTake()">✋ Взять</button>` : ''}
-        ${isMyAttack && g.table.length && dkAllBeaten(g.table)
-          ? `<button class="btn primary" onclick="dkPlayerBito()">✅ Бито</button>` : ''}
-      </div>
+
+    <div class="row-info" style="margin-top: 16px;">
+      <span>🤖 Бот</span><span class="score-badge">${g.bot.length} карт</span>
+    </div>
+
+    <div class="game-table">
+      ${tableHtml}
+    </div>
+
+    <div class="row-info">
+      <span>👤 Вы</span><span class="score-badge">${g.player.length} карт</span>
+    </div>
+    <div class="hand" style="min-height: 100px;">
+      ${handCards}
+    </div>
+
+    <div class="actions" style="margin-top: 20px; display:flex; gap:10px;">
+      ${isMyDefend ? `<button class="btn primary" style="flex:1" onclick="dkPlayerTake()">✋ Взять</button>` : ''}
+      ${isMyAttack && g.table.length && dkAllBeaten(g.table) ? `<button class="btn primary" style="flex:1; background:linear-gradient(135deg, #8b5cf6, #6d28d9);" onclick="dkPlayerBito()">✅ Бито</button>` : ''}
     </div>
   `;
 }
@@ -639,9 +544,6 @@ function dkCardClick(i) {
   else if (g.defender === 'player' && g.phase === 'defend') dkPlayerDefend(i);
 }
 
-// =========================================================
-//  START
-// =========================================================
 render();
 </script>
 </body>
