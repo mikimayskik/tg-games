@@ -59,17 +59,16 @@
   }
   .btn-icon:active { transform: scale(0.9); background: rgba(255,255,255,0.1); }
 
-  .menu { display: flex; flex-direction: column; gap: 16px; }
+  .menu { display: flex; flex-direction: column; gap: 12px; }
   
   .btn {
-    padding: 18px 20px; border: none; border-radius: 16px;
+    padding: 16px 20px; border: none; border-radius: 16px;
     background: var(--panel); color: var(--text); border: 1px solid var(--panel-border);
     font-size: 16px; font-weight: 600; cursor: pointer;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative; overflow: hidden;
   }
   .btn:active { transform: scale(0.96); background: rgba(255,255,255,0.05); }
-  
   .btn.primary {
     background: linear-gradient(135deg, var(--primary), #6d28d9);
     border-color: #a78bfa;
@@ -92,108 +91,118 @@
     content: ''; position: absolute; inset: 0;
     background-image: radial-gradient(circle, rgba(139, 92, 246, 0.1) 1px, transparent 1px);
     background-size: 20px 20px;
-    border-radius: 24px;
-    pointer-events: none;
+    border-radius: 24px; pointer-events: none;
   }
 
   /* КАРТЫ 3D */
   .card-container {
-    perspective: 1000px;
-    width: var(--cw); height: var(--ch);
-    margin: 0 2px;
-    transition: transform 0.3s;
+    perspective: 1000px; width: var(--cw); height: var(--ch);
+    margin: 0 2px; transition: transform 0.3s;
   }
-
   .card-3d {
-    width: 100%; height: 100%;
-    position: relative;
+    width: 100%; height: 100%; position: relative;
     transform-style: preserve-3d;
     transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   }
-
   .card-3d.flipped { transform: rotateY(180deg); }
-
   .card-face {
-    position: absolute;
-    width: 100%; height: 100%;
-    backface-visibility: hidden;
-    border-radius: 8px;
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden; border-radius: 8px;
     box-shadow: -2px 4px 10px rgba(0,0,0,0.5);
     display: flex; flex-direction: column; justify-content: space-between;
     padding: 6px; font-weight: 800;
   }
-
-  /* Лицо карты */
-  .card-front {
-    background: linear-gradient(135deg, #ffffff, #e2e8f0);
-    transform: rotateY(180deg); /* Изначально скрыто */
-  }
+  .card-front { background: linear-gradient(135deg, #ffffff, #e2e8f0); transform: rotateY(180deg); }
   .card-front.red { color: #e11d48; }
   .card-front.black { color: #0f172a; }
   .card-front .rank { font-size: 16px; line-height: 1; }
   .card-front .suit { font-size: 28px; line-height: 1; align-self: flex-end; }
-
-  /* Рубашка карты */
   .card-back {
     background: linear-gradient(45deg, #1e1b4b, #312e81);
-    border: 1px solid rgba(255,255,255,0.2);
-    transform: rotateY(0deg);
+    border: 1px solid rgba(255,255,255,0.2); transform: rotateY(0deg);
   }
   .card-back::after {
-    content: '🂠';
-    font-size: 36px;
+    content: '🂠'; font-size: 36px;
     position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
     color: rgba(255,255,255,0.2);
   }
-
-  /* Анимации появления */
   .anim-deal { animation: deal 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
-  @keyframes deal {
-    from { opacity: 0; transform: translateY(-100px) scale(0.5) rotate(-15deg); }
-    to { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
-  }
-
-  /* Подсветка играбельных карт */
+  @keyframes deal { from { opacity: 0; transform: translateY(-100px) scale(0.5) rotate(-15deg); } to { opacity: 1; transform: translateY(0) scale(1) rotate(0); } }
   .card-container.playable { cursor: pointer; }
-  .card-container.playable .card-front {
-    box-shadow: 0 0 15px var(--primary), inset 0 0 10px var(--primary-glow);
-    border: 1px solid var(--primary);
-  }
+  .card-container.playable .card-front { box-shadow: 0 0 15px var(--primary), inset 0 0 10px var(--primary-glow); border: 1px solid var(--primary); }
   .card-container.playable:active { transform: translateY(-10px) scale(0.95); }
 
   .hand { display: flex; flex-wrap: wrap; gap: 4px; min-height: var(--ch); align-items: center; }
+  .row-info { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); font-weight: 600; padding: 0 4px; margin-bottom: 4px; }
+  .score-badge { background: var(--panel); padding: 2px 8px; border-radius: 10px; color: var(--text); }
+
+  /* РУЛЕТКА */
+  .roulette-board {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+    margin-bottom: 16px; position: relative; z-index: 2;
+  }
+  .roul-cell {
+    padding: 8px 4px; text-align: center; border-radius: 8px;
+    font-weight: 700; font-size: 14px; transition: all 0.2s;
+    cursor: pointer; border: 1px solid rgba(255,255,255,0.1);
+  }
+  .roul-cell:active { transform: scale(0.9); }
+  .roul-cell.red { background: rgba(239, 68, 68, 0.3); color: #fca5a5; }
+  .roul-cell.black { background: rgba(15, 23, 42, 0.8); color: #cbd5e1; }
+  .roul-cell.green { background: rgba(16, 185, 129, 0.3); color: #6ee7b7; grid-column: span 4; margin-bottom: 4px; }
   
-  .row-info {
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 13px; color: var(--muted); font-weight: 600;
-    padding: 0 4px; margin-bottom: 4px;
+  .roul-cell.scanning { box-shadow: 0 0 15px #fff; background: #fff !important; color: #000 !important; transform: scale(1.1); z-index: 10; }
+  .roul-cell.winner { box-shadow: 0 0 20px #fbbf24; border: 2px solid #fbbf24; transform: scale(1.2); z-index: 10; }
+
+  /* СЛОТЫ */
+  .slot-machine {
+    display: flex; justify-content: center; gap: 6px;
+    background: #000; padding: 12px; border-radius: 16px;
+    border: 4px solid #334155; box-shadow: inset 0 0 20px #000;
+    width: 100%;
   }
-  .score-badge {
-    background: var(--panel); padding: 2px 8px; border-radius: 10px;
-    color: var(--text);
+  .reel {
+    flex: 1; max-width: 80px; aspect-ratio: 0.8; background: #fff;
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-size: 40px; box-shadow: inset 0 10px 20px rgba(0,0,0,0.5);
+    overflow: hidden; position: relative;
   }
+  .reel-spinning { animation: blurSpin 0.1s linear infinite; }
+  @keyframes blurSpin { 0% { transform: translateY(-5px); filter: blur(1px); } 50% { transform: translateY(5px); filter: blur(2px); } 100% { transform: translateY(-5px); filter: blur(1px); } }
+  .reel-stop { animation: stopBounce 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+  @keyframes stopBounce { 0% { transform: translateY(-20px); } 100% { transform: translateY(0); } }
+
+  /* БОНУС ИГРА */
+  .bonus-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.9);
+    z-index: 999; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 20px;
+    backdrop-filter: blur(5px); animation: fadeIn 0.3s;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .chests { display: flex; gap: 16px; margin-top: 30px; }
+  .chest {
+    width: 80px; height: 80px; background: #1e293b; border: 2px solid #8b5cf6;
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 40px; cursor: pointer; transition: all 0.2s;
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+  }
+  .chest:active { transform: scale(0.9); }
+  .chest.opened { background: transparent; border-color: transparent; box-shadow: none; cursor: default; font-size: 20px; font-weight: bold; color: #10b981;}
 
   /* Результат */
-  .result-overlay {
-    text-align: center; padding: 20px;
-    border-radius: 16px; margin-top: 16px;
-    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  }
+  .result-overlay { text-align: center; padding: 20px; border-radius: 16px; margin-top: 16px; animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
   @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-  
   .result-overlay.win { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399; }
   .result-overlay.lose { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #f87171; }
 
   .toast {
     position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
     background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);
-    border: 1px solid rgba(255,255,255,0.2);
-    padding: 12px 24px; border-radius: 30px;
-    font-size: 14px; font-weight: 600; z-index: 1000;
-    animation: slideUp 0.3s ease-out;
+    border: 1px solid rgba(255,255,255,0.2); padding: 12px 24px; border-radius: 30px;
+    font-size: 14px; font-weight: 600; z-index: 1000; animation: slideUp 0.3s ease-out;
   }
   @keyframes slideUp { from { opacity: 0; transform: translate(-50%, 20px); } to { opacity: 1; transform: translate(-50%, 0); } }
-
 </style>
 </head>
 <body>
@@ -207,8 +216,7 @@ let tg;
 try {
   tg = window.Telegram.WebApp;
   tg.ready(); tg.expand();
-  tg.setHeaderColor('#0f172a');
-  tg.setBackgroundColor('#0f172a');
+  tg.setHeaderColor('#0f172a'); tg.setBackgroundColor('#0f172a');
 } catch (e) {
   tg = { ready: () => {}, expand: () => {}, showAlert: alert, HapticFeedback: { impactOccurred: () => {} } };
 }
@@ -230,12 +238,14 @@ const S = {
   balance: parseInt(localStorage.getItem('balance')) || 1000,
   bj: null,
   dk: null,
+  roul: null,
+  slots: null,
 };
 
 function saveBalance() { localStorage.setItem('balance', String(S.balance)); }
 
 // ==========================================
-// CARDS & LOGIC (Без изменений в математике)
+// CARDS & LOGIC (Blackjack + Durak)
 // ==========================================
 const SUITS = ['♠', '♥', '♦', '♣'];
 const RANKS_36 = ['6','7','8','9','10','J','Q','K','A'];
@@ -246,15 +256,11 @@ function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.fl
 function makeDeck(ranks) { const d = []; for (const s of SUITS) for (const r of ranks) d.push({ r, s }); return shuffle(d); }
 function suitIsRed(s) { return s === '♥' || s === '♦'; }
 
-// НОВАЯ ОТРИСОВКА КАРТЫ (3D)
 function cardEl(card, isHidden = false, isPlayable = false, onClick = '') {
   const colorCls = suitIsRed(card.s) ? 'red' : 'black';
   const playCls = isPlayable ? 'playable' : '';
   const clickAttr = isPlayable ? `onclick="${onClick}"` : '';
-  
-  // Если карта скрыта (рубашка сверху), то flipped не добавляем. Если открыта - добавляем flipped
   const flipCls = isHidden ? '' : 'flipped';
-
   return `
     <div class="card-container anim-deal ${playCls}" ${clickAttr}>
       <div class="card-3d ${flipCls}">
@@ -268,17 +274,13 @@ function cardEl(card, isHidden = false, isPlayable = false, onClick = '') {
   `;
 }
 
-// ==========================================
-// BLACKJACK
-// ==========================================
+// БЛЕКДЖЕК
 function bjValue(hand) { let t = 0, a = 0; for (const c of hand) { if (c.r === 'A') { t += 11; a++; } else if (['J','Q','K'].includes(c.r)) t += 10; else t += parseInt(c.r); } while (t > 21 && a) { t -= 10; a--; } return t; }
 function bjIsBJ(hand) { return hand.length === 2 && bjValue(hand) === 21; }
-
 function bjStart(bet) {
   if (bet <= 0 || bet > S.balance) return notify('Ошибка ставки');
   S.balance -= bet; const deck = makeDeck(RANKS_52);
   S.bj = { deck, player: [deck.pop(), deck.pop()], dealer: [deck.pop(), deck.pop()], bet, over: false, hideDealer: true, result: '' };
-  
   if (bjIsBJ(S.bj.player)) {
     S.bj.hideDealer = false; S.bj.over = true;
     if (bjIsBJ(S.bj.dealer)) { S.balance += bet; S.bj.result = 'Ничья (Блекджек)'; }
@@ -286,33 +288,26 @@ function bjStart(bet) {
   }
   saveBalance(); haptic('heavy'); render();
 }
-
 function bjHit() {
   if (!S.bj || S.bj.over) return;
   S.bj.player.push(S.bj.deck.pop()); haptic('light');
   if (bjValue(S.bj.player) >= 21) bjFinish(); else render();
 }
-
 function bjStand() { if (S.bj && !S.bj.over) { haptic('light'); bjFinish(); } }
-
 function bjFinish() {
   const g = S.bj; g.hideDealer = false;
   while (bjValue(g.dealer) < 17) g.dealer.push(g.deck.pop());
   const pv = bjValue(g.player), dv = bjValue(g.dealer);
-  
   if (pv > 21) g.result = 'Перебор. Вы проиграли';
   else if (bjIsBJ(g.player) && !bjIsBJ(g.dealer)) { S.balance += Math.floor(g.bet * 2.5); g.result = 'Блекджек!'; }
   else if (bjIsBJ(g.dealer) && !bjIsBJ(g.player)) g.result = 'Блекджек у дилера';
   else if (dv > 21 || pv > dv) { S.balance += g.bet * 2; g.result = 'Вы выиграли!'; }
   else if (pv < dv) g.result = 'Вы проиграли';
   else { S.balance += g.bet; g.result = 'Ничья'; }
-  
   g.over = true; saveBalance(); haptic(g.result.includes('выиграли') || g.result.includes('Блекджек!') ? 'heavy' : 'rigid'); render();
 }
 
-// ==========================================
-// DURAK
-// ==========================================
+// ДУРАК
 function dkNew() {
   const deck = makeDeck(RANKS_36); const trumpCard = deck[deck.length - 1]; const trump = trumpCard.s;
   const player = deck.splice(-6); const bot = deck.splice(-6);
@@ -321,7 +316,6 @@ function dkNew() {
   const attacker = pt <= bt ? 'player' : 'bot';
   return { deck, trump, trumpCard, player, bot, table: [], attacker, defender: attacker === 'player' ? 'bot' : 'player', phase: 'attack', over: false, winner: '' };
 }
-
 function dkCanBeat(atk, def, trump) { if (atk.s === def.s) return RV[def.r] > RV[atk.r]; return def.s === trump; }
 function dkCanThrow(card, table, defCount) {
   if (table.length >= 6 || defCount <= 0) return false;
@@ -333,13 +327,11 @@ function dkFirstUnbeaten(table) { return table.find(p => !p.def) || null; }
 function dkAllBeaten(table) { return table.every(p => p.def); }
 function dkDraw(state) { for (const pid of [state.attacker, state.defender]) { while (state[pid].length < 6 && state.deck.length) state[pid].push(state.deck.pop()); } }
 function dkCheckWin(state) { if (state.deck.length) return null; if (!state.player.length) return 'player'; if (!state.bot.length) return 'bot'; return null; }
-
 function dkPlayerAttack(idx) {
   const g = S.dk; const card = g.player[idx];
   if (!card || !dkCanThrow(card, g.table, g.bot.length)) return;
   haptic('medium'); g.player.splice(idx, 1); g.table.push({ atk: card, def: null }); g.phase = 'defend'; runBot(); render();
 }
-
 function dkPlayerDefend(idx) {
   const g = S.dk; const unb = dkFirstUnbeaten(g.table);
   if (!unb) return; const card = g.player[idx];
@@ -348,19 +340,16 @@ function dkPlayerDefend(idx) {
   if (!dkFirstUnbeaten(g.table)) g.phase = 'attack';
   runBot(); render();
 }
-
 function dkPlayerTake() {
   const g = S.dk; if (g.phase !== 'defend') return;
   haptic('heavy'); for (const p of g.table) { g.player.push(p.atk); if (p.def) g.player.push(p.def); }
   g.table = []; g.phase = 'attack'; dkDraw(g); runBot(); render();
 }
-
 function dkPlayerBito() {
   const g = S.dk; if (!dkAllBeaten(g.table)) return;
   haptic('light'); g.table = []; [g.attacker, g.defender] = [g.defender, g.attacker];
   dkDraw(g); runBot(); render();
 }
-
 function botThrow(g) {
   const cands = g.bot.filter(c => dkCanThrow(c, g.table, g.player.length));
   if (!cands.length) return false;
@@ -369,7 +358,6 @@ function botThrow(g) {
   if (g.table.length && RV[best.r] >= 12) return false;
   g.bot.splice(g.bot.indexOf(best), 1); g.table.push({ atk: best, def: null }); g.phase = 'defend'; return true;
 }
-
 function botDefend(g) {
   const unb = dkFirstUnbeaten(g.table); if (!unb) return;
   const valid = g.bot.filter(c => dkCanBeat(unb.atk, c, g.trump));
@@ -382,7 +370,6 @@ function botDefend(g) {
   g.bot.splice(g.bot.indexOf(best), 1); unb.def = best;
   if (!dkFirstUnbeaten(g.table)) g.phase = 'attack';
 }
-
 function runBot() {
   const g = S.dk; let safety = 100;
   while (safety-- > 0) {
@@ -396,11 +383,219 @@ function runBot() {
 }
 
 // ==========================================
+// РУЛЕТКА
+// ==========================================
+const ROULETTE_RED = [1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
+
+function roulStart(betType, betVal) {
+  const betAmount = 100;
+  if (S.balance < betAmount) return notify('Недостаточно средств');
+  S.balance -= betAmount; saveBalance();
+  haptic('heavy');
+
+  S.roul = { betType, betVal, winNumber: null, scanning: true };
+  render();
+
+  let ticks = 0;
+  const interval = setInterval(() => {
+    ticks++;
+    const cells = document.querySelectorAll('.roul-cell');
+    if (cells.length) {
+      cells.forEach(c => c.classList.remove('scanning'));
+      const rand = cells[Math.floor(Math.random() * cells.length)];
+      if (rand) rand.classList.add('scanning');
+    }
+
+    if (ticks > 20) {
+      clearInterval(interval);
+      const winNum = Math.floor(Math.random() * 37);
+      S.roul.winNumber = winNum;
+      S.roul.scanning = false;
+
+      const isRed = ROULETTE_RED.includes(winNum);
+      const isBlack = winNum !== 0 && !isRed;
+      let win = false, payout = 0;
+      
+      if (betType === 'red' && isRed) { win = true; payout = betAmount * 2; }
+      if (betType === 'black' && isBlack) { win = true; payout = betAmount * 2; }
+      if (betType === 'green' && winNum === 0) { win = true; payout = betAmount * 14; }
+      if (betType === 'number' && betVal === winNum) { win = true; payout = betAmount * 36; }
+
+      if (win) {
+        S.balance += payout;
+        S.roul.result = `Выиграло ${winNum}! Вы получили ${payout}`;
+        S.roul.winState = true; haptic('heavy');
+      } else {
+        S.roul.result = `Выиграло ${winNum}. Вы проиграли.`;
+        S.roul.winState = false; haptic('rigid');
+      }
+      saveBalance(); render();
+    }
+  }, 100);
+}
+
+// ==========================================
+// СЛОТЫ (3 РЕЖИМА)
+// ==========================================
+const SLOT_MODES = {
+  classic: {
+    name: '🎰 Классика',
+    symbols: ['🍒', '🍋', '🔔', '💎', '🃏', '⭐'],
+    reels: 3,
+    bet: 100
+  },
+  mega: {
+    name: '💎 Мега-Слоты',
+    symbols: ['🍎', '🍊', '🍇', '🔔', '💎', '7️⃣'],
+    reels: 5,
+    bet: 200
+  },
+  lucky: {
+    name: '7️⃣ Счастливая 7',
+    symbols: ['🍒', '🍋', '🅱️', '7️⃣'],
+    reels: 3,
+    bet: 150
+  }
+};
+
+function getRandomSymbol(pool) { return pool[Math.floor(Math.random() * pool.length)]; }
+
+function slotsStart() {
+  const mode = S.slots.mode;
+  const config = SLOT_MODES[mode];
+  const bet = config.bet;
+
+  if (S.balance < bet) return notify(`Нужно ${bet} монет`);
+  S.balance -= bet; saveBalance(); haptic('heavy');
+
+  S.slots.spinning = true;
+  S.slots.result = null;
+  S.slots.winState = false;
+  S.slots.bonus = false;
+  
+  // Инициализируем пустые барабаны
+  S.slots.reels = Array(config.reels).fill(config.symbols[0]);
+  render();
+
+  let ticks = 0;
+  const interval = setInterval(() => {
+    ticks++;
+    
+    // Крутим барабаны
+    S.slots.reels = S.slots.reels.map(() => getRandomSymbol(config.symbols));
+    document.querySelectorAll('.reel').forEach((el, idx) => {
+      el.innerText = S.slots.reels[idx];
+      el.classList.add('reel-spinning');
+    });
+    haptic('light');
+
+    if (ticks > 15) {
+      clearInterval(interval);
+      document.querySelectorAll('.reel').forEach(el => {
+        el.classList.remove('reel-spinning');
+        el.classList.add('reel-stop');
+      });
+      
+      S.slots.spinning = false;
+      const reels = S.slots.reels;
+
+      // ЛОГИКА ДЛЯ КЛАССИКИ
+      if (mode === 'classic') {
+        const [r1, r2, r3] = reels;
+        if (r1 === '⭐' && r2 === '⭐' && r3 === '⭐') {
+          S.slots.bonus = true; haptic('heavy'); render(); return;
+        }
+        let payout = 0;
+        if (r1 === r2 && r2 === r3) {
+          if (r1 === '🃏') payout = bet * 10;
+          else if (r1 === '💎') payout = bet * 5;
+          else payout = bet * 3;
+        } else if (r1 === r2 || r2 === r3 || r1 === r3) {
+          payout = Math.floor(bet * 1.5);
+        }
+        applySlotResult(payout);
+      } 
+      // ЛОГИКА ДЛЯ МЕГА-СЛОТОВ (5 БАРАБАНОВ)
+      else if (mode === 'mega') {
+        const counts = {};
+        reels.forEach(s => counts[s] = (counts[s] || 0) + 1);
+        const maxCount = Math.max(...Object.values(counts));
+        const winSymbol = Object.keys(counts).find(k => counts[k] === maxCount);
+        
+        let payout = 0;
+        if (maxCount === 5) payout = bet * 50;
+        else if (maxCount === 4) payout = bet * 10;
+        else if (maxCount === 3) payout = bet * 3;
+        
+        applySlotResult(payout, maxCount >= 3 ? winSymbol : null);
+      }
+      // ЛОГИКА ДЛЯ СЧАСТЛИВОЙ 7
+      else if (mode === 'lucky') {
+        const [r1, r2, r3] = reels;
+        const count7 = reels.filter(r => r === '7️⃣').length;
+        
+        let payout = 0;
+        if (count7 === 3) payout = bet * 50;
+        else if (r1 === '🅱️' && r2 === '🅱️' && r3 === '🅱️') payout = bet * 20;
+        else if (r1 === '🍋' && r2 === '🍋' && r3 === '🍋') payout = bet * 10;
+        else if (r1 === '🍒' && r2 === '🍒' && r3 === '🍒') payout = bet * 5;
+        else if (count7 === 2) payout = bet * 2;
+        
+        applySlotResult(payout);
+      }
+    }
+  }, 100);
+}
+
+function applySlotResult(payout, highlightSymbol = null) {
+  const bet = SLOT_MODES[S.slots.mode].bet;
+  if (payout > 0) {
+    S.balance += payout;
+    S.slots.result = `🎉 Выигрыш: +${payout} монет! ${highlightSymbol ? `Символ ${highlightSymbol} x${payout/bet}` : ''}`;
+    S.slots.winState = true;
+    haptic('heavy');
+  } else {
+    S.slots.result = 'Повезет в следующий раз!';
+    S.slots.winState = false;
+    haptic('rigid');
+  }
+  saveBalance();
+  render();
+}
+
+function slotsBonusPick(idx) {
+  haptic('heavy');
+  const bet = SLOT_MODES['classic'].bet;
+  const prizes = [bet * 5, bet * 10, bet * 20];
+  const winAmount = prizes[Math.floor(Math.random() * prizes.length)];
+  
+  const chests = document.querySelectorAll('.chest');
+  chests.forEach((c, i) => {
+    c.classList.add('opened');
+    if (i === idx) c.innerText = `+${winAmount}`;
+    else c.innerText = `💨`;
+  });
+
+  S.balance += winAmount;
+  saveBalance();
+
+  setTimeout(() => {
+    S.slots.bonus = false;
+    S.slots.result = `БОНУС! Вы нашли сундук с +${winAmount} монет!`;
+    S.slots.winState = true;
+    render();
+  }, 2000);
+}
+
+// ==========================================
 // NAVIGATION & RENDER
 // ==========================================
-function goMenu() { S.screen = 'menu'; S.bj = null; S.dk = null; render(); }
+function goMenu() { S.screen = 'menu'; S.bj = null; S.dk = null; S.roul = null; S.slots = null; render(); }
 function openBJ() { S.screen = 'bj'; render(); }
 function openDK() { S.screen = 'dk'; S.dk = dkNew(); render(); }
+function openRoul() { S.screen = 'roul'; S.roul = null; render(); }
+function openSlotsMenu() { S.screen = 'slots_menu'; render(); }
+function openSlotGame(mode) { S.screen = 'slots'; S.slots = { mode }; render(); }
 
 function render() {
   const app = document.getElementById('app');
@@ -408,12 +603,15 @@ function render() {
   if (S.screen === 'menu') html = renderMenu();
   else if (S.screen === 'bj') html = renderBJ();
   else if (S.screen === 'dk') html = renderDK();
+  else if (S.screen === 'roul') html = renderRoul();
+  else if (S.screen === 'slots_menu') html = renderSlotsMenu();
+  else if (S.screen === 'slots') html = renderSlots();
   app.innerHTML = html;
 }
 
 function renderMenu() {
   return `
-    <div class="menu" style="margin-top: 40px;">
+    <div class="menu" style="margin-top: 20px;">
       <h1 style="text-align:center; font-size: 28px; margin-bottom: 0;">NEON 🎰</h1>
       <p style="text-align:center; color:var(--muted); margin-bottom: 24px;">Выбери игру</p>
       <div class="glass-panel" style="padding: 16px; text-align:center; margin-bottom: 16px;">
@@ -422,115 +620,190 @@ function renderMenu() {
       </div>
       <button class="btn primary" onclick="openBJ()">🎰 Блекджек</button>
       <button class="btn primary" onclick="openDK()">🃏 Дурак</button>
+      <button class="btn primary" style="background: linear-gradient(135deg, #ef4444, #991b1b); border-color: #f87171;" onclick="openRoul()">🎡 Рулетка</button>
+      <button class="btn primary" style="background: linear-gradient(135deg, #f59e0b, #b45309); border-color: #fbbf24;" onclick="openSlotsMenu()">🎰 Слоты</button>
       <button class="btn" style="margin-top: 16px; font-size: 14px;" onclick="S.balance=1000;saveBalance();render()">Сбросить баланс</button>
     </div>
   `;
 }
 
-function renderBJ() {
-  const g = S.bj;
-  if (!g) return `
-    <div class="topbar glass-panel">
-      <button class="btn-icon" onclick="goMenu()">←</button>
-      <span>Блекджек</span><span>💰 ${S.balance}</span>
-    </div>
-    <div class="menu">
-      <h2 style="text-align:center; font-size:18px;">Выбери ставку</h2>
-      <button class="btn primary" onclick="bjStart(100)">100</button>
-      <button class="btn primary" onclick="bjStart(500)">500</button>
-      <button class="btn primary" onclick="bjStart(${S.balance})">Ва-банк (${S.balance})</button>
-    </div>
-  `;
-
-  const pv = bjValue(g.player), dv = g.hideDealer ? '?' : bjValue(g.dealer);
-  let resultHtml = g.result ? `<div class="result-overlay ${g.result.includes('выиграли') || g.result.includes('Блекджек!') ? 'win' : 'lose'}">${g.result}</div>` : '';
-
+// --- МЕНЮ СЛОТОВ ---
+function renderSlotsMenu() {
   return `
     <div class="topbar glass-panel">
       <button class="btn-icon" onclick="goMenu()">←</button>
-      <span>Блекджек</span><span>💰 ${S.balance}</span>
+      <span>Выбор автомата</span><span>💰 ${S.balance}</span>
     </div>
-    
-    <div class="game-table" style="flex-direction: column;">
-      <div style="width: 100%; margin-bottom: 20px;">
-        <div class="row-info"><span>🤖 Дилер</span><span class="score-badge">${dv}</span></div>
-        <div class="hand">${g.dealer.map((c,i) => cardEl(c, g.hideDealer && i===1)).join('')}</div>
-      </div>
-      
-      <div style="width: 100%;">
-        <div class="row-info"><span>👤 Вы</span><span class="score-badge">${pv}</span></div>
-        <div class="hand">${g.player.map(c => cardEl(c)).join('')}</div>
-      </div>
-    </div>
-
-    ${resultHtml}
-
-    <div class="actions" style="display:flex; gap:10px; margin-top:20px;">
-      ${g.over 
-        ? `<button class="btn primary" style="flex:1" onclick="bjStart(${g.bet})">🔄 Ещё (${g.bet})</button>
-           <button class="btn" style="flex:1" onclick="S.bj=null;render()">💵 Ставка</button>`
-        : `<button class="btn primary" style="flex:1; background:linear-gradient(135deg, #10b981, #059669); border-color:#34d399;" onclick="bjHit()">🃏 Взять</button>
-           <button class="btn primary" style="flex:1; background:linear-gradient(135deg, #ef4444, #b91c1c); border-color:#f87171;" onclick="bjStand()">✋ Хватит</button>`}
+    <div class="menu">
+      ${Object.entries(SLOT_MODES).map(([key, data]) => `
+        <button class="btn primary" style="padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px;" onclick="openSlotGame('${key}')">
+          <div style="font-size: 18px;">${data.name}</div>
+          <div style="font-size: 13px; opacity: 0.8; font-weight: normal;">${data.reels} барабана • Мин. ставка: ${data.bet} 💰</div>
+        </button>
+      `).join('')}
     </div>
   `;
 }
 
-function renderDK() {
-  const g = S.dk;
-  if (g.over) {
-    const win = g.winner === 'player';
+// --- РЕНДЕР КОНКРЕТНОГО АВТОМАТА ---
+function renderSlots() {
+  const g = S.slots;
+  const config = SLOT_MODES[g.mode];
+
+  // Начальный экран (до первого спина)
+  if (!g.reels) {
     return `
-      <div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>Дурак</span></div>
-      <div class="menu" style="margin-top: 40px;">
-        <div class="result-overlay ${win ? 'win' : 'lose'}" style="font-size: 24px;">
-          ${win ? '🏆 Вы победили!' : '🤖 Бот победил'}
+      <div class="topbar glass-panel">
+        <button class="btn-icon" onclick="openSlotsMenu()">←</button>
+        <span>${config.name}</span><span>💰 ${S.balance}</span>
+      </div>
+      <div class="menu">
+        <div class="slot-machine">
+          ${Array(config.reels).fill('❓').map(s => `<div class="reel">${s}</div>`).join('')}
         </div>
-        <button class="btn primary" onclick="openDK()">Играть снова</button>
-        <button class="btn" onclick="goMenu()">В меню</button>
+        <button class="btn primary" style="margin-top:20px;" onclick="slotsStart()">Крутить (${config.bet} 💰)</button>
+        ${g.mode === 'classic' ? '<p style="text-align:center; color:var(--muted); font-size:12px;">3 ⭐ = БОНУС ИГРА</p>' : ''}
+        ${g.mode === 'mega' ? '<p style="text-align:center; color:var(--muted); font-size:12px;">3, 4 или 5 одинаковых символов = Выигрыш</p>' : ''}
+        ${g.mode === 'lucky' ? '<p style="text-align:center; color:var(--muted); font-size:12px;">Только редкие символы приносят выигрыш!</p>' : ''}
       </div>
     `;
   }
 
+  let bonusHtml = '';
+  if (g.bonus) {
+    bonusHtml = `
+      <div class="bonus-overlay">
+        <h2 style="color:#fbbf24; text-shadow:0 0 10px #fbbf24; text-align:center;">ДЖЕКПОТ!</h2>
+        <p style="color:#fff; text-align:center;">Выбери один сундук!</p>
+        <div class="chests">
+          <div class="chest" onclick="slotsBonusPick(0)">🎁</div>
+          <div class="chest" onclick="slotsBonusPick(1)">🎁</div>
+          <div class="chest" onclick="slotsBonusPick(2)">🎁</div>
+        </div>
+      </div>
+    `;
+  }
+
+  let resultHtml = g.result ? `<div class="result-overlay ${g.winState ? 'win' : 'lose'}">${g.result}</div>` : '';
+
+  return `
+    ${bonusHtml}
+    <div class="topbar glass-panel">
+      <button class="btn-icon" onclick="openSlotsMenu()">←</button>
+      <span>${config.name}</span><span>💰 ${S.balance}</span>
+    </div>
+    <div class="glass-panel" style="padding:16px;">
+      <div class="slot-machine">
+        ${g.reels.map((sym, i) => `<div class="reel" data-idx="${i}">${sym}</div>`).join('')}
+      </div>
+      ${resultHtml}
+    </div>
+    <div class="actions" style="margin-top:20px;">
+      ${!g.spinning && !g.bonus ? `<button class="btn primary" onclick="slotsStart()">Крутить ещё (${config.bet} 💰)</button>` : ''}
+    </div>
+  `;
+}
+
+// --- РЕНДЕР РУЛЕТКИ ---
+function renderRoul() {
+  if (!S.roul) {
+    let cells = `<div class="roul-cell green" onclick="roulStart('green')">ЗЕРO (x14)</div>`;
+    for (let i = 1; i <= 36; i++) {
+      const isRed = ROULETTE_RED.includes(i);
+      cells += `<div class="roul-cell ${isRed ? 'red' : 'black'}" data-num="${i}">${i}</div>`;
+    }
+
+    return `
+      <div class="topbar glass-panel">
+        <button class="btn-icon" onclick="goMenu()">←</button>
+        <span>Рулетка</span><span>💰 ${S.balance}</span>
+      </div>
+      <div class="menu">
+        <div class="glass-panel" style="padding:16px;">
+          <p style="text-align:center; margin-top:0; font-weight:bold;">Сделай ставку (100 монет)</p>
+          <div class="roulette-board">${cells}</div>
+          <div style="display:flex; gap:10px; margin-top:16px;">
+            <button class="btn primary" style="flex:1; background:linear-gradient(135deg, #ef4444, #991b1b);" onclick="roulStart('red')">КРАСНОЕ</button>
+            <button class="btn primary" style="flex:1; background:linear-gradient(135deg, #334155, #0f172a);" onclick="roulStart('black')">ЧЕРНОЕ</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  const g = S.roul;
+  let boardHtml = `<div class="roul-cell green ${g.winNumber === 0 ? 'winner' : ''}">ЗЕРO</div>`;
+  for (let i = 1; i <= 36; i++) {
+    const isRed = ROULETTE_RED.includes(i);
+    const winCls = g.winNumber === i ? 'winner' : '';
+    boardHtml += `<div class="roul-cell ${isRed ? 'red' : 'black'} ${winCls}">${i}</div>`;
+  }
+
+  let resultHtml = '';
+  if (!g.scanning) {
+    resultHtml = `<div class="result-overlay ${g.winState ? 'win' : 'lose'}">${g.result}</div>`;
+  }
+
+  return `
+    <div class="topbar glass-panel">
+      <button class="btn-icon" onclick="goMenu()">←</button>
+      <span>Рулетка</span><span>💰 ${S.balance}</span>
+    </div>
+    <div class="glass-panel" style="padding:16px;">
+      <div class="roulette-board">${boardHtml}</div>
+      ${g.scanning ? '<div style="text-align:center; font-weight:bold; margin-top:20px; color:var(--primary); animation: pulse 1s infinite;">Крутим...</div>' : ''}
+      ${resultHtml}
+    </div>
+    <div class="actions" style="margin-top:20px;">
+      ${!g.scanning ? `<button class="btn primary" onclick="S.roul=null;render()">Играть снова</button>` : ''}
+    </div>
+  `;
+}
+
+// --- БЛЕКДЖЕК ---
+function renderBJ() {
+  const g = S.bj;
+  if (!g) return `
+    <div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>Блекджек</span><span>💰 ${S.balance}</span></div>
+    <div class="menu"><h2 style="text-align:center; font-size:18px;">Выбери ставку</h2><button class="btn primary" onclick="bjStart(100)">100</button><button class="btn primary" onclick="bjStart(500)">500</button><button class="btn primary" onclick="bjStart(${S.balance})">Ва-банк (${S.balance})</button></div>
+  `;
+  const pv = bjValue(g.player), dv = g.hideDealer ? '?' : bjValue(g.dealer);
+  let resultHtml = g.result ? `<div class="result-overlay ${g.result.includes('выиграли') || g.result.includes('Блекджек!') ? 'win' : 'lose'}">${g.result}</div>` : '';
+  return `
+    <div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>Блекджек</span><span>💰 ${S.balance}</span></div>
+    <div class="game-table" style="flex-direction: column;">
+      <div style="width: 100%; margin-bottom: 20px;"><div class="row-info"><span>🤖 Дилер</span><span class="score-badge">${dv}</span></div><div class="hand">${g.dealer.map((c,i) => cardEl(c, g.hideDealer && i===1)).join('')}</div></div>
+      <div style="width: 100%;"><div class="row-info"><span>👤 Вы</span><span class="score-badge">${pv}</span></div><div class="hand">${g.player.map(c => cardEl(c)).join('')}</div></div>
+    </div>
+    ${resultHtml}
+    <div class="actions" style="display:flex; gap:10px; margin-top:20px;">
+      ${g.over ? `<button class="btn primary" style="flex:1" onclick="bjStart(${g.bet})">🔄 Ещё (${g.bet})</button><button class="btn" style="flex:1" onclick="S.bj=null;render()">💵 Ставка</button>` : `<button class="btn primary" style="flex:1; background:linear-gradient(135deg, #10b981, #059669); border-color:#34d399;" onclick="bjHit()">🃏 Взять</button><button class="btn primary" style="flex:1; background:linear-gradient(135deg, #ef4444, #b91c1c); border-color:#f87171;" onclick="bjStand()">✋ Хватит</button>`}
+    </div>
+  `;
+}
+
+// --- ДУРАК ---
+function renderDK() {
+  const g = S.dk;
+  if (g.over) {
+    const win = g.winner === 'player';
+    return `<div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>Дурак</span></div><div class="menu" style="margin-top: 40px;"><div class="result-overlay ${win ? 'win' : 'lose'}" style="font-size: 24px;">${win ? '🏆 Вы победили!' : '🤖 Бот победил'}</div><button class="btn primary" onclick="openDK()">Играть снова</button><button class="btn" onclick="goMenu()">В меню</button></div>`;
+  }
   const isMyAttack = g.attacker === 'player' && g.phase === 'attack';
   const isMyDefend = g.defender === 'player' && g.phase === 'defend';
-
   let handCards = g.player.map((c, i) => {
     let playable = false;
     if (isMyAttack) playable = dkCanThrow(c, g.table, g.bot.length);
     else if (isMyDefend) { const unb = dkFirstUnbeaten(g.table); playable = unb && dkCanBeat(unb.atk, c, g.trump); }
     return cardEl(c, false, playable, `dkCardClick(${i})`);
   }).join('');
-
-  const tableHtml = g.table.length
-    ? g.table.map(p => `
-        <div class="card-container" style="margin-right: 16px;">
-          ${cardEl(p.atk)}
-          ${p.def ? `<div style="position:absolute; top:10px; left:10px;">${cardEl(p.def)}</div>` : ''}
-        </div>`).join('')
-    : '<div style="color:var(--muted); font-weight:600; font-style:italic;">Стол пуст</div>';
-
+  const tableHtml = g.table.length ? g.table.map(p => `<div class="card-container" style="margin-right: 16px;">${cardEl(p.atk)}${p.def ? `<div style="position:absolute; top:10px; left:10px;">${cardEl(p.def)}</div>` : ''}</div>`).join('') : '<div style="color:var(--muted); font-weight:600; font-style:italic;">Стол пуст</div>';
   return `
-    <div class="topbar glass-panel">
-      <button class="btn-icon" onclick="goMenu()">←</button>
-      <span>Козырь: <b class="${suitIsRed(g.trump) ? 'red' : ''}" style="color:${suitIsRed(g.trump)?'#f87171':'#fff'}">${g.trump}</b></span>
-      <span style="font-size:13px; color:var(--muted)">Колода: ${g.deck.length}</span>
-    </div>
-
-    <div class="row-info" style="margin-top: 16px;">
-      <span>🤖 Бот</span><span class="score-badge">${g.bot.length} карт</span>
-    </div>
-
-    <div class="game-table">
-      ${tableHtml}
-    </div>
-
-    <div class="row-info">
-      <span>👤 Вы</span><span class="score-badge">${g.player.length} карт</span>
-    </div>
-    <div class="hand" style="min-height: 100px;">
-      ${handCards}
-    </div>
-
+    <div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>Козырь: <b style="color:${suitIsRed(g.trump)?'#f87171':'#fff'}">${g.trump}</b></span><span style="font-size:13px; color:var(--muted)">Колода: ${g.deck.length}</span></div>
+    <div class="row-info" style="margin-top: 16px;"><span>🤖 Бот</span><span class="score-badge">${g.bot.length} карт</span></div>
+    <div class="game-table">${tableHtml}</div>
+    <div class="row-info"><span>👤 Вы</span><span class="score-badge">${g.player.length} карт</span></div>
+    <div class="hand" style="min-height: 100px;">${handCards}</div>
     <div class="actions" style="margin-top: 20px; display:flex; gap:10px;">
       ${isMyDefend ? `<button class="btn primary" style="flex:1" onclick="dkPlayerTake()">✋ Взять</button>` : ''}
       ${isMyAttack && g.table.length && dkAllBeaten(g.table) ? `<button class="btn primary" style="flex:1; background:linear-gradient(135deg, #8b5cf6, #6d28d9);" onclick="dkPlayerBito()">✅ Бито</button>` : ''}
