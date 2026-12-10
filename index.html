@@ -7,231 +7,209 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   :root {
-    --bg: #0f172a;
-    --panel: rgba(15, 23, 42, 0.7);
-    --panel-border: rgba(255, 255, 255, 0.15);
-    --text: #f8fafc;
-    --muted: #94a3b8;
-    --primary: #8b5cf6;
-    --primary-glow: rgba(139, 92, 246, 0.5);
-    --cw: 64px;
-    --ch: 94px;
+    --bg: #0f172a; --panel: rgba(15, 23, 42, 0.7); --panel-border: rgba(255, 255, 255, 0.15);
+    --text: #f8fafc; --muted: #94a3b8; --primary: #8b5cf6; --primary-glow: rgba(139, 92, 246, 0.5);
+    --cw: 64px; --ch: 94px;
   }
-
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  
   body {
-    margin: 0; padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg); color: var(--text);
-    min-height: 100vh; user-select: none; -webkit-user-select: none;
-    overflow-x: hidden; transition: background-image 0.5s ease-in-out;
-    background-size: cover; background-position: center; background-attachment: fixed;
+    margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh; user-select: none; -webkit-user-select: none;
+    overflow-x: hidden; transition: background-image 0.5s; background-size: cover; background-position: center; background-attachment: fixed;
   }
-
-  body::before {
-    content: ''; position: fixed; inset: 0;
-    background: linear-gradient(to bottom, rgba(15, 23, 42, 0.7) 0%, rgba(15, 23, 42, 0.95) 100%);
-    z-index: -1;
-  }
-
+  body::before { content: ''; position: fixed; inset: 0; background: linear-gradient(to bottom, rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.95)); z-index: -1; }
   #app { padding: 16px; max-width: 500px; margin: 0 auto; padding-bottom: 40px; position: relative; z-index: 1; }
-
-  .glass-panel {
-    background: var(--panel); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--panel-border); border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-  }
-
-  .topbar {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 12px 16px; margin-bottom: 16px; font-size: 16px; font-weight: 600;
-  }
-  
-  .btn-icon {
-    background: var(--panel); color: var(--text); border: 1px solid var(--panel-border);
-    width: 40px; height: 40px; border-radius: 12px; font-size: 18px; cursor: pointer; transition: all 0.2s;
-    backdrop-filter: blur(10px);
-  }
-  .btn-icon:active { transform: scale(0.9); background: rgba(255,255,255,0.1); }
-
-  .menu-header { text-align: center; margin: 10px 0 24px; }
+  .glass-panel { background: var(--panel); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--panel-border); border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; margin-bottom: 16px; font-size: 16px; font-weight: 600; }
+  .btn-icon { background: var(--panel); color: var(--text); border: 1px solid var(--panel-border); width: 40px; height: 40px; border-radius: 12px; font-size: 18px; cursor: pointer; }
+  .btn-icon:active { transform: scale(0.9); }
+  .menu-header { text-align: center; margin: 10px 0 16px; }
   .menu-header h1 { font-size: 32px; margin: 0 0 4px; letter-spacing: 2px; text-shadow: 0 0 10px rgba(139, 92, 246, 0.5); }
   .menu-header p { color: var(--muted); margin: 0; font-size: 14px; }
-
   .balance-card {
     background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
-    border: 1px solid rgba(52, 211, 153, 0.3); padding: 16px; border-radius: 20px; text-align: center; margin-bottom: 20px;
-    box-shadow: 0 0 20px rgba(52, 211, 153, 0.1); animation: pulseGlow 2s infinite alternate; backdrop-filter: blur(10px);
+    border: 1px solid rgba(52, 211, 153, 0.3); padding: 12px 16px; border-radius: 20px; text-align: center; margin-bottom: 12px;
+    box-shadow: 0 0 20px rgba(52, 211, 153, 0.1); backdrop-filter: blur(10px);
   }
-  @keyframes pulseGlow { from { box-shadow: 0 0 10px rgba(52, 211, 153, 0.1); } to { box-shadow: 0 0 25px rgba(52, 211, 153, 0.3); } }
-  .balance-val { font-size: 32px; font-weight: 800; color: #34d399; text-shadow: 0 0 10px rgba(52, 211, 153, 0.5); }
-
-  .game-grid { display: flex; flex-direction: column; gap: 12px; }
+  .balance-val { font-size: 28px; font-weight: 800; color: #34d399; text-shadow: 0 0 10px rgba(52, 211, 153, 0.5); }
+  .equipped-bar { display: flex; justify-content: center; gap: 6px; margin-top: 6px; font-size: 18px; flex-wrap: wrap; }
+  .equipped-bar .item-badge { background: rgba(0,0,0,0.4); padding: 2px 8px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+  .quick-buttons { display: flex; gap: 6px; margin-bottom: 16px; }
+  .quick-buttons button {
+    flex: 1; padding: 12px 8px; border-radius: 14px; border: 1px solid var(--panel-border);
+    background: var(--panel); color: var(--text); font-weight: 600; font-size: 12px; cursor: pointer;
+    backdrop-filter: blur(10px); display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .quick-buttons button:active { transform: scale(0.95); }
+  .quick-buttons .qb-icon { font-size: 20px; }
+  .quick-buttons .qb-label { font-size: 11px; color: var(--muted); }
+  .game-grid { display: flex; flex-direction: column; gap: 10px; }
   .game-card {
-    position: relative; height: 95px; border-radius: 18px; overflow: hidden; display: flex; align-items: center;
-    padding: 16px 20px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
-    border: 1px solid rgba(255,255,255,0.15); background-color: #1e293b; box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    position: relative; height: 90px; border-radius: 18px; overflow: hidden; display: flex; align-items: center;
+    padding: 16px 20px; cursor: pointer; transition: transform 0.2s; border: 1px solid rgba(255,255,255,0.15);
+    background-color: #1e293b; box-shadow: 0 6px 18px rgba(0,0,0,0.4);
   }
-  .game-card:active { transform: scale(0.96); box-shadow: 0 3px 8px rgba(0,0,0,0.6); }
-  .game-card-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0.55; transition: opacity 0.3s, transform 0.3s; }
-  .game-card:hover .game-card-bg { opacity: 0.75; transform: scale(1.05); }
+  .game-card:active { transform: scale(0.96); }
+  .game-card-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0.55; }
   .game-card-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,23,42,0.95) 0%, rgba(15,23,42,0.3) 100%); }
   .game-card-content { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 2px; }
   .game-card-title { font-size: 20px; font-weight: 800; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
   .game-card-sub { font-size: 12px; color: #cbd5e1; font-weight: 500; }
-  
-  .card-bj .game-card-title { color: #60a5fa; }
-  .card-dk .game-card-title { color: #f472b6; }
-  .card-roul .game-card-title { color: #f87171; }
-  .card-slots .game-card-title { color: #fbbf24; }
-  .card-crash .game-card-title { color: #a78bfa; }
-  .card-dice .game-card-title { color: #22d3ee; }
+  .card-bj .game-card-title { color: #60a5fa; } .card-dk .game-card-title { color: #f472b6; }
+  .card-roul .game-card-title { color: #f87171; } .card-slots .game-card-title { color: #fbbf24; }
+  .card-crash .game-card-title { color: #a78bfa; } .card-dice .game-card-title { color: #22d3ee; }
   .card-mines .game-card-title { color: #fb923c; }
-
   .menu { display: flex; flex-direction: column; gap: 12px; }
   .btn {
-    padding: 16px 20px; border: none; border-radius: 16px; background: var(--panel); color: var(--text); border: 1px solid var(--panel-border);
-    font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center; backdrop-filter: blur(10px);
+    padding: 14px 18px; border: none; border-radius: 14px; background: var(--panel); color: var(--text); border: 1px solid var(--panel-border);
+    font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    display: flex; justify-content: center; align-items: center; backdrop-filter: blur(10px);
   }
-  .btn:active { transform: scale(0.96); background: rgba(255,255,255,0.1); }
+  .btn:active { transform: scale(0.96); }
   .btn.primary { background: linear-gradient(135deg, var(--primary), #6d28d9); border-color: #a78bfa; box-shadow: 0 4px 15px var(--primary-glow); }
-  .btn.primary:active { box-shadow: 0 2px 5px var(--primary-glow); }
   .btn:disabled { opacity: 0.5; pointer-events: none; }
-
   .bet-controls {
     display: flex; align-items: center; justify-content: space-between;
     background: var(--panel); backdrop-filter: blur(10px); border-radius: 16px; padding: 8px; margin-bottom: 16px; border: 1px solid var(--panel-border);
   }
-  .bet-btn {
-    background: rgba(255,255,255,0.1); color: #fff; border: 1px solid var(--panel-border);
-    width: 40px; height: 40px; border-radius: 10px; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center;
-  }
-  .bet-btn:active { transform: scale(0.9); background: rgba(255,255,255,0.2); }
-  .bet-val { font-size: 20px; font-weight: bold; color: #34d399; text-shadow: 0 0 10px rgba(52,211,153,0.5); }
-
+  .bet-btn { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid var(--panel-border); width: 40px; height: 40px; border-radius: 10px; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .bet-btn:active { transform: scale(0.9); }
+  .bet-val { font-size: 20px; font-weight: bold; color: #34d399; }
   .game-table {
     position: relative; min-height: 160px; border-radius: 24px; background: rgba(0, 0, 0, 0.5); border: 2px solid rgba(255, 255, 255, 0.1);
     display: flex; align-items: center; justify-content: center; padding: 16px; margin: 16px 0; box-shadow: inset 0 0 30px rgba(0,0,0,0.8); backdrop-filter: blur(5px);
   }
-
   .card-container { perspective: 1000px; width: var(--cw); height: var(--ch); margin: 0 2px; transition: transform 0.3s; }
   .card-3d { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
   .card-3d.flipped { transform: rotateY(180deg); }
-  .card-face {
-    position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 8px;
-    box-shadow: -2px 4px 10px rgba(0,0,0,0.5); display: flex; flex-direction: column; justify-content: space-between; padding: 6px; font-weight: 800;
-  }
+  .card-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 8px; box-shadow: -2px 4px 10px rgba(0,0,0,0.5); display: flex; flex-direction: column; justify-content: space-between; padding: 6px; font-weight: 800; }
   .card-front { background: linear-gradient(135deg, #ffffff, #e2e8f0); transform: rotateY(180deg); }
-  .card-front.red { color: #e11d48; }
-  .card-front.black { color: #0f172a; }
-  .card-front .rank { font-size: 16px; line-height: 1; }
-  .card-front .suit { font-size: 28px; line-height: 1; align-self: flex-end; }
+  .card-front.red { color: #e11d48; } .card-front.black { color: #0f172a; }
+  .card-front .rank { font-size: 16px; line-height: 1; } .card-front .suit { font-size: 28px; line-height: 1; align-self: flex-end; }
   .card-back { background: linear-gradient(45deg, #1e1b4b, #312e81); border: 1px solid rgba(255,255,255,0.2); transform: rotateY(0deg); }
   .card-back::after { content: '🂠'; font-size: 36px; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: rgba(255,255,255,0.2); }
   .anim-deal { animation: deal 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
   @keyframes deal { from { opacity: 0; transform: translateY(-100px) scale(0.5) rotate(-15deg); } to { opacity: 1; transform: translateY(0) scale(1) rotate(0); } }
   .card-container.playable { cursor: pointer; }
-  .card-container.playable .card-front { box-shadow: 0 0 15px var(--primary), inset 0 0 10px var(--primary-glow); border: 1px solid var(--primary); }
+  .card-container.playable .card-front { box-shadow: 0 0 15px var(--primary); border: 1px solid var(--primary); }
   .card-container.playable:active { transform: translateY(-10px) scale(0.95); }
-
   .hand { display: flex; flex-wrap: wrap; gap: 4px; min-height: var(--ch); align-items: center; }
   .row-info { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); font-weight: 600; padding: 0 4px; margin-bottom: 4px; }
-  .score-badge { background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 10px; color: var(--text); backdrop-filter: blur(5px);}
-
-  .roulette-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 16px; position: relative; z-index: 2; }
-  .roul-cell { padding: 10px 4px; text-align: center; border-radius: 8px; font-weight: 700; font-size: 14px; transition: all 0.2s; cursor: pointer; border: 1px solid rgba(255,255,255,0.1); }
+  .score-badge { background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 10px; color: var(--text); }
+  .roulette-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 16px; }
+  .roul-cell { padding: 10px 4px; text-align: center; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; border: 1px solid rgba(255,255,255,0.1); }
   .roul-cell:active { transform: scale(0.9); }
-  .roul-cell.red { background: rgba(239, 68, 68, 0.4); color: #fca5a5; border-color: rgba(239,68,68,0.5); }
+  .roul-cell.red { background: rgba(239, 68, 68, 0.4); color: #fca5a5; }
   .roul-cell.black { background: rgba(15, 23, 42, 0.9); color: #cbd5e1; }
-  .roul-cell.green { background: rgba(16, 185, 129, 0.4); color: #6ee7b7; grid-column: span 4; margin-bottom: 4px; border-color: rgba(16,185,129,0.5); }
-  .roul-cell.selected { border: 2px solid #3b82f6; box-shadow: 0 0 10px #3b82f6; transform: scale(1.05); z-index: 5; }
-  .roul-cell.scanning { box-shadow: 0 0 15px #fff; background: #fff !important; color: #000 !important; transform: scale(1.1); z-index: 10; }
-  .roul-cell.winner { box-shadow: 0 0 20px #fbbf24; border: 2px solid #fbbf24; transform: scale(1.2); z-index: 10; }
-  .bet-types { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .roul-cell.green { background: rgba(16, 185, 129, 0.4); color: #6ee7b7; grid-column: span 4; margin-bottom: 4px; }
+  .roul-cell.selected { border: 2px solid #3b82f6; box-shadow: 0 0 10px #3b82f6; transform: scale(1.05); }
+  .roul-cell.scanning { box-shadow: 0 0 15px #fff; background: #fff !important; color: #000 !important; transform: scale(1.1); }
+  .roul-cell.winner { box-shadow: 0 0 20px #fbbf24; border: 2px solid #fbbf24; transform: scale(1.2); }
+  .bet-types { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .bet-types .btn { padding: 10px; font-size: 13px; border-radius: 10px; }
-
-  .slot-machine { display: flex; justify-content: center; gap: 6px; background: #000; padding: 12px; border-radius: 16px; border: 4px solid #334155; box-shadow: inset 0 0 20px #000, 0 0 20px rgba(139, 92, 246, 0.2); width: 100%; margin-bottom: 16px; }
-  .reel { flex: 1; max-width: 80px; aspect-ratio: 0.8; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 40px; box-shadow: inset 0 10px 20px rgba(0,0,0,0.5); overflow: hidden; position: relative; }
+  .slot-machine { display: flex; justify-content: center; gap: 6px; background: #000; padding: 12px; border-radius: 16px; border: 4px solid #334155; width: 100%; margin-bottom: 16px; }
+  .reel { flex: 1; max-width: 80px; aspect-ratio: 0.8; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 40px; overflow: hidden; }
   .reel-spinning { animation: blurSpin 0.1s linear infinite; }
-  @keyframes blurSpin { 0% { transform: translateY(-5px); filter: blur(1px); } 50% { transform: translateY(5px); filter: blur(2px); } 100% { transform: translateY(-5px); filter: blur(1px); } }
-  .reel-stop { animation: stopBounce 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-  @keyframes stopBounce { 0% { transform: translateY(-20px); } 100% { transform: translateY(0); } }
-
-  .bonus-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(5px); animation: fadeIn 0.3s; }
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes blurSpin { 50% { filter: blur(2px); } }
+  .bonus-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(5px); }
   .chests { display: flex; gap: 16px; margin-top: 30px; }
-  .chest { width: 80px; height: 80px; background: #1e293b; border: 2px solid #8b5cf6; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 40px; cursor: pointer; transition: all 0.2s; box-shadow: 0 0 15px rgba(139, 92, 246, 0.5); }
-  .chest:active { transform: scale(0.9); }
-  .chest.opened { background: transparent; border-color: transparent; box-shadow: none; cursor: default; font-size: 20px; font-weight: bold; color: #10b981;}
-
-  .result-overlay { text-align: center; padding: 20px; border-radius: 16px; margin-top: 16px; animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); backdrop-filter: blur(10px);}
+  .chest { width: 80px; height: 80px; background: #1e293b; border: 2px solid #8b5cf6; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 40px; cursor: pointer; box-shadow: 0 0 15px rgba(139, 92, 246, 0.5); }
+  .chest.opened { background: transparent; border-color: transparent; box-shadow: none; font-size: 20px; font-weight: bold; color: #10b981; }
+  .result-overlay { text-align: center; padding: 16px; border-radius: 16px; margin-top: 12px; animation: popIn 0.4s; }
   @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-  .result-overlay.win { background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; box-shadow: 0 0 20px rgba(16,185,129,0.2); }
+  .result-overlay.win { background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; }
   .result-overlay.lose { background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); color: #f87171; }
-
   .toast {
     position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
-    background: rgba(30, 41, 59, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); padding: 12px 24px; border-radius: 30px;
-    font-size: 14px; font-weight: 600; z-index: 1000; animation: slideUp 0.3s ease-out; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    background: rgba(30, 41, 59, 0.95); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);
+    padding: 12px 24px; border-radius: 30px; font-size: 14px; font-weight: 600; z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); max-width: 90%; text-align: center;
+    animation: toastIn 0.3s ease-out;
   }
-  @keyframes slideUp { from { opacity: 0; transform: translate(-50%, 20px); } to { opacity: 1; transform: translate(-50%, 0); } }
-
-  /* CRASH */
+  @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 20px); } to { opacity: 1; transform: translate(-50%, 0); } }
+  .toast.achievement { background: linear-gradient(135deg, rgba(251, 191, 36, 0.95), rgba(245, 158, 11, 0.95)); color: #000; border-color: #fbbf24; }
   .crash-display { text-align: center; padding: 32px 16px; }
-  .crash-multiplier {
-    font-size: 72px; font-weight: 900; line-height: 1;
-    transition: color 0.2s, text-shadow 0.2s;
-    font-variant-numeric: tabular-nums;
-  }
+  .crash-multiplier { font-size: 72px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
   .crash-bar { width: 100%; height: 8px; background: rgba(0,0,0,0.5); border-radius: 4px; overflow: hidden; margin-top: 20px; }
-  .crash-bar-fill {
-    height: 100%; width: 0%;
-    background: linear-gradient(90deg, #60a5fa, #34d399, #fbbf24, #f87171);
-    border-radius: 4px; transition: width 0.05s linear;
-  }
-
-  /* DICE */
-  input[type="range"] {
-    -webkit-appearance: none; appearance: none; width: 100%; height: 6px;
-    background: rgba(255,255,255,0.1); border-radius: 3px; outline: none; margin: 12px 0; touch-action: none;
-  }
-  input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none; appearance: none; width: 24px; height: 24px;
-    background: var(--primary); border-radius: 50%; cursor: pointer; box-shadow: 0 0 12px var(--primary-glow);
-  }
-  input[type="range"]::-moz-range-thumb {
-    width: 24px; height: 24px; background: var(--primary); border-radius: 50%; cursor: pointer; border: none; box-shadow: 0 0 12px var(--primary-glow);
-  }
+  .crash-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #60a5fa, #34d399, #fbbf24, #f87171); transition: width 0.05s linear; }
+  input[type="range"] { -webkit-appearance: none; width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; outline: none; margin: 12px 0; }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; background: var(--primary); border-radius: 50%; box-shadow: 0 0 12px var(--primary-glow); }
   .dice-result { text-align: center; padding: 20px; background: rgba(0,0,0,0.3); border-radius: 16px; margin: 12px 0; }
-  .dice-number { font-size: 56px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
-  .toggle-btn { padding: 12px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.15); background: var(--panel); color: var(--text); font-weight: 700; cursor: pointer; transition: all 0.2s; }
-  .toggle-btn.active { background: linear-gradient(135deg, var(--primary), #6d28d9); border-color: #a78bfa; box-shadow: 0 0 15px var(--primary-glow); }
-
-  /* MINES */
+  .dice-number { font-size: 56px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .toggle-btn { padding: 12px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.15); background: var(--panel); color: var(--text); font-weight: 700; cursor: pointer; }
+  .toggle-btn.active { background: linear-gradient(135deg, var(--primary), #6d28d9); border-color: #a78bfa; }
   .mines-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 12px 0; }
-  .mine-cell {
-    aspect-ratio: 1; background: rgba(30, 41, 59, 0.7); border-radius: 10px;
-    display: flex; align-items: center; justify-content: center; font-size: 26px;
-    cursor: pointer; border: 1px solid rgba(255,255,255,0.1); transition: all 0.2s; user-select: none;
-  }
+  .mine-cell { aspect-ratio: 1; background: rgba(30, 41, 59, 0.7); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 26px; cursor: pointer; border: 1px solid rgba(255,255,255,0.1); }
   .mine-cell:active { transform: scale(0.92); }
   .mine-cell.safe { background: rgba(16, 185, 129, 0.35); border-color: rgba(16, 185, 129, 0.5); }
-  .mine-cell.boom { background: rgba(239, 68, 68, 0.4); border-color: rgba(239, 68, 68, 0.6); animation: shake 0.3s; }
-  .mine-cell.hint { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.3); opacity: 0.7; }
+  .mine-cell.boom { background: rgba(239, 68, 68, 0.4); border-color: rgba(239, 68, 68, 0.6); }
+  .mine-cell.hint { background: rgba(239, 68, 68, 0.15); opacity: 0.7; }
   .mine-cell.disabled { cursor: default; }
-  .mine-cell.disabled:active { transform: none; }
-  @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-6px); }
-    75% { transform: translateX(6px); }
-  }
   .mines-count-row { display: flex; gap: 6px; margin-bottom: 12px; }
-  .mines-count-btn {
-    flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--panel-border);
-    background: var(--panel); color: var(--text); font-weight: 700; cursor: pointer; transition: all 0.2s;
+  .mines-count-btn { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--panel-border); background: var(--panel); color: var(--text); font-weight: 700; cursor: pointer; }
+  .mines-count-btn.active { background: linear-gradient(135deg, #fb923c, #ea580c); border-color: #fdba74; }
+
+  /* ACHIEVEMENTS */
+  .ach-item {
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px;
+    background: rgba(30, 41, 59, 0.5); border: 1px solid var(--panel-border); margin-bottom: 8px;
   }
-  .mines-count-btn.active { background: linear-gradient(135deg, #fb923c, #ea580c); border-color: #fdba74; box-shadow: 0 0 15px rgba(251,146,60,0.4); }
+  .ach-item.locked { opacity: 0.55; }
+  .ach-item.secret { opacity: 0.35; font-style: italic; }
+  .ach-icon {
+    width: 48px; height: 48px; border-radius: 12px; background: rgba(139, 92, 246, 0.2);
+    display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0;
+  }
+  .ach-item.unlocked .ach-icon { background: rgba(251, 191, 36, 0.25); box-shadow: 0 0 15px rgba(251, 191, 36, 0.3); }
+  .ach-info { flex: 1; min-width: 0; }
+  .ach-name { font-weight: 700; font-size: 15px; }
+  .ach-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .ach-reward { font-size: 13px; font-weight: 700; color: #fbbf24; white-space: nowrap; }
+
+  /* SHOP */
+  .shop-cat {
+    display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-radius: 16px;
+    background: var(--panel); border: 1px solid var(--panel-border); cursor: pointer; margin-bottom: 8px;
+    backdrop-filter: blur(10px);
+  }
+  .shop-cat:active { transform: scale(0.97); }
+  .shop-cat-icon { font-size: 28px; }
+  .shop-cat-name { font-weight: 700; font-size: 16px; flex: 1; }
+  .shop-cat-count { font-size: 12px; color: var(--muted); }
+  .shop-item {
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px;
+    background: rgba(30, 41, 59, 0.5); border: 1px solid var(--panel-border); margin-bottom: 8px;
+  }
+  .shop-item.owned { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); }
+  .shop-item.equipped { background: rgba(139, 92, 246, 0.15); border-color: rgba(139, 92, 246, 0.4); }
+  .shop-item-icon { font-size: 28px; flex-shrink: 0; }
+  .shop-item-info { flex: 1; min-width: 0; }
+  .shop-item-name { font-weight: 700; font-size: 14px; }
+  .shop-item-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .shop-item-price { font-size: 14px; font-weight: 700; color: #fbbf24; white-space: nowrap; }
+  .shop-btn {
+    padding: 8px 12px; border-radius: 10px; border: none; font-weight: 700; font-size: 12px;
+    cursor: pointer; white-space: nowrap;
+  }
+  .shop-btn.buy { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+  .shop-btn.equip { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; }
+  .shop-btn.equipped { background: rgba(139, 92, 246, 0.4); color: #fff; }
+  .shop-btn.disabled { background: rgba(255,255,255,0.1); color: var(--muted); }
+
+  /* PROFILE */
+  .profile-card { padding: 20px; text-align: center; margin-bottom: 16px; }
+  .profile-title { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+  .profile-equipped { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .profile-slot {
+    display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px;
+    background: rgba(30, 41, 59, 0.5); border: 1px solid var(--panel-border);
+  }
+  .profile-slot-icon { font-size: 24px; }
+  .profile-slot-label { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .profile-slot-value { font-weight: 700; font-size: 14px; }
+  .stats-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 13px; }
+  .stats-row:last-child { border-bottom: none; }
+  .stats-row span:last-child { font-weight: 700; color: #34d399; }
 </style>
 </head>
 <body>
@@ -239,74 +217,44 @@
 
 <script>
 // ==========================================
-// TELEGRAM SDK & SOUND ENGINE
+// TELEGRAM SDK & SOUND
 // ==========================================
 let tg;
-try {
-  tg = window.Telegram.WebApp;
-  tg.ready(); tg.expand();
-  tg.setHeaderColor('#0f172a'); tg.setBackgroundColor('#0f172a');
-} catch (e) {
-  tg = { ready: () => {}, expand: () => {}, showAlert: alert, HapticFeedback: { impactOccurred: () => {} } };
-}
+try { tg = window.Telegram.WebApp; tg.ready(); tg.expand(); tg.setHeaderColor('#0f172a'); tg.setBackgroundColor('#0f172a'); }
+catch (e) { tg = { ready: () => {}, expand: () => {}, showAlert: alert, HapticFeedback: { impactOccurred: () => {} } }; }
 
 let audioCtx;
-function initAudio() {
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-}
-document.body.addEventListener('click', () => {
-  initAudio();
-  if (audioCtx.state === 'suspended') audioCtx.resume();
-}, { once: true });
-
-function playTone(freq, type, duration, vol = 0.1) {
-  if (!audioCtx) return;
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  osc.type = type;
-  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-  gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-  osc.connect(gain); gain.connect(audioCtx.destination);
-  osc.start(); osc.stop(audioCtx.currentTime + duration);
-}
-function playNoise(duration, vol = 0.1) {
-  if (!audioCtx) return;
-  const bufferSize = audioCtx.sampleRate * duration;
-  const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
-  const noise = audioCtx.createBufferSource();
-  noise.buffer = buffer;
-  const gain = audioCtx.createGain();
-  gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-  noise.connect(gain); gain.connect(audioCtx.destination);
-  noise.start();
-}
-
+function initAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+document.body.addEventListener('click', () => { initAudio(); if (audioCtx.state === 'suspended') audioCtx.resume(); }, { once: true });
+function playTone(f, t, d, v = 0.1) { if (!audioCtx) return; const o = audioCtx.createOscillator(); const g = audioCtx.createGain(); o.type = t; o.frequency.setValueAtTime(f, audioCtx.currentTime); g.gain.setValueAtTime(v, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + d); o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + d); }
+function playNoise(d, v = 0.1) { if (!audioCtx) return; const bs = audioCtx.sampleRate * d; const b = audioCtx.createBuffer(1, bs, audioCtx.sampleRate); const dt = b.getChannelData(0); for (let i = 0; i < bs; i++) dt[i] = Math.random() * 2 - 1; const n = audioCtx.createBufferSource(); n.buffer = b; const g = audioCtx.createGain(); g.gain.setValueAtTime(v, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + d); n.connect(g); g.connect(audioCtx.destination); n.start(); }
 const SND = {
   click: () => playTone(800, 'sine', 0.05, 0.05),
   card: () => playNoise(0.15, 0.05),
   spin: () => playTone(400 + Math.random() * 200, 'triangle', 0.05, 0.03),
-  win: () => { playTone(523.25, 'sine', 0.2, 0.1); setTimeout(() => playTone(659.25, 'sine', 0.2, 0.1), 100); setTimeout(() => playTone(783.99, 'sine', 0.4, 0.1), 200); },
+  win: () => { playTone(523, 'sine', 0.2, 0.1); setTimeout(() => playTone(659, 'sine', 0.2, 0.1), 100); setTimeout(() => playTone(784, 'sine', 0.4, 0.1), 200); },
   lose: () => { playTone(300, 'sawtooth', 0.3, 0.05); setTimeout(() => playTone(200, 'sawtooth', 0.4, 0.05), 150); },
   bonus: () => { playTone(440, 'square', 0.1, 0.1); setTimeout(() => playTone(554, 'square', 0.1, 0.1), 100); setTimeout(() => playTone(659, 'square', 0.1, 0.1), 200); setTimeout(() => playTone(880, 'square', 0.4, 0.1), 300); },
   crashTick: () => playTone(500, 'square', 0.02, 0.02),
   crashBoom: () => { playNoise(0.4, 0.15); playTone(100, 'sawtooth', 0.5, 0.15); },
   dice: () => playNoise(0.2, 0.08),
-  boom: () => { playNoise(0.3, 0.15); playTone(150, 'sawtooth', 0.4, 0.1); }
+  boom: () => { playNoise(0.3, 0.15); playTone(150, 'sawtooth', 0.4, 0.1); },
+  ach: () => { playTone(659, 'sine', 0.15, 0.15); setTimeout(() => playTone(784, 'sine', 0.15, 0.15), 150); setTimeout(() => playTone(1047, 'sine', 0.5, 0.15), 300); }
 };
-
 function haptic(style = 'light') { try { tg.HapticFeedback.impactOccurred(style); } catch (e) {} }
 function notify(msg) {
-  haptic('medium'); SND.click();
+  haptic('medium');
   const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg;
-  document.body.appendChild(el); setTimeout(() => el.remove(), 2000);
+  document.body.appendChild(el); setTimeout(() => el.remove(), 2200);
+}
+function notifyAch(ach) {
+  haptic('heavy'); SND.ach();
+  const el = document.createElement('div'); el.className = 'toast achievement'; el.innerHTML = `🏆 <b>${ach.name}</b><br><small>+${ach.reward} 💰</small>`;
+  document.body.appendChild(el); setTimeout(() => el.remove(), 3000);
 }
 
 // ==========================================
-// STATE & BACKGROUNDS
+// DATA: BACKGROUNDS, ACHIEVEMENTS, SHOP
 // ==========================================
 const BACKGROUNDS = {
   menu: 'https://images.unsplash.com/photo-1596838132731-3301c3fd4317?q=80&w=800&auto=format&fit=crop',
@@ -319,61 +267,208 @@ const BACKGROUNDS = {
   mines: 'https://images.unsplash.com/photo-1615461066841-6116e61058f4?q=80&w=800&auto=format&fit=crop'
 };
 
-const S = {
-  screen: 'menu', balance: parseInt(localStorage.getItem('balance')) || 1000,
-  bj: null, dk: null, roul: null, slots: null,
-  crash: null, dice: null, mines: null,
+const ACHIEVEMENTS = [
+  { id: 'first_game', emoji: '🎮', name: 'Первый шаг', desc: 'Сыграй в любую игру', reward: 100, check: s => Object.values(s.games).some(v => v > 0) },
+  { id: 'all_games', emoji: '🎯', name: 'Дегустатор', desc: 'Сыграй во все 7 игр', reward: 1000, check: s => Object.values(s.games).filter(v => v > 0).length >= 7 },
+  { id: 'thousand', emoji: '💵', name: 'Тысячник', desc: 'Накопи 1000 монет', reward: 100, check: s => S.balance >= 1000 },
+  { id: 'hot_hand', emoji: '🔥', name: 'Горячая рука', desc: 'Выиграй 3 раза подряд', reward: 300, check: s => s.maxWinStreak >= 3 },
+  { id: 'spender', emoji: '💸', name: 'Транжира', desc: 'Потрать 10000 монет на ставки', reward: 500, check: s => s.totalSpent >= 10000 },
+  { id: 'bj_21', emoji: '🎰', name: 'Двадцать одно!', desc: 'Получи блекджек с раздачи', reward: 500, check: s => (s.bj_blackjacks || 0) >= 1 },
+  { id: 'durak_king', emoji: '🃏', name: 'Дурак-король', desc: 'Выиграй 10 раз в Дурака', reward: 1000, check: s => (s.wins.dk || 0) >= 10 },
+  { id: 'roul_sniper', emoji: '🎡', name: 'Точность', desc: 'Угадай число в Рулетке', reward: 500, check: s => (s.roul_number_hits || 0) >= 1 },
+  { id: 'slots_jackpot', emoji: '⭐', name: 'Звёздный час', desc: 'Сорви 3 звезды в Классике', reward: 2000, check: s => (s.slots_bonuses || 0) >= 1 },
+  { id: 'astronaut', emoji: '🚀', name: 'Космонавт', desc: 'Забери 5x в Краше', reward: 500, check: s => (s.biggestMult || 0) >= 5 },
+  { id: 'dice_sniper', emoji: '🎲', name: 'Снайпер', desc: 'Выиграй в Кости с целью <10', reward: 1000, check: s => (s.dice_sniper || 0) >= 1 },
+  { id: 'digger', emoji: '💣', name: 'Копатель', desc: 'Открой 15 клеток в Минах за раз', reward: 1000, check: s => (s.mines_max || 0) >= 15 },
+  { id: 'coward', emoji: '🤫', name: 'Трусишка', desc: 'Секретная. Забери 1.01x в Краше', reward: 200, secret: true, check: s => s.coward === true },
+  { id: 'all_in', emoji: '💎', name: 'Всё или ничего', desc: 'Поставь ва-банк и выиграй', reward: 1000, check: s => s.all_in_win === true },
+  { id: 'bad_luck', emoji: '💀', name: 'Чёрная полоса', desc: 'Проиграй 10 раз подряд', reward: 500, check: s => s.maxLoseStreak >= 10 },
+];
+
+const SHOP_CATEGORIES = {
+  houses: { name: '🏠 Дома', items: [
+    { id: 'h1', name: 'Картонная коробка', emoji: '📦', price: 0, desc: 'Не дом, но жить можно' },
+    { id: 'h2', name: 'Сарай', emoji: '🏚️', price: 500, desc: 'Скрипучий, но свой' },
+    { id: 'h3', name: 'Квартира', emoji: '🏢', price: 2000, desc: 'Хрущёвка' },
+    { id: 'h4', name: 'Таунхаус', emoji: '🏘️', price: 8000, desc: 'С соседями' },
+    { id: 'h5', name: 'Особняк', emoji: '🏛️', price: 25000, desc: 'Бассейн и 12 комнат' },
+    { id: 'h6', name: 'Пентхаус', emoji: '🌆', price: 75000, desc: 'Вид на город' },
+    { id: 'h7', name: 'Замок', emoji: '🏰', price: 200000, desc: 'С рыцарями' },
+  ]},
+  cars: { name: '🚗 Машины', items: [
+    { id: 'c1', name: 'Велосипед', emoji: '🚲', price: 100, desc: 'Экономно' },
+    { id: 'c2', name: 'Лада', emoji: '🚗', price: 1500, desc: 'Классика' },
+    { id: 'c3', name: 'BMW', emoji: '🚙', price: 10000, desc: 'Солидно' },
+    { id: 'c4', name: 'Ferrari', emoji: '🏎️', price: 40000, desc: 'Красная и быстрая' },
+    { id: 'c5', name: 'Лимузин', emoji: '🚐', price: 80000, desc: 'Для важных персон' },
+    { id: 'c6', name: 'Lamborghini', emoji: '🏎️', price: 150000, desc: 'Мечта' },
+    { id: 'c7', name: 'Вертолёт', emoji: '🚁', price: 500000, desc: 'Пробки не страшны' },
+  ]},
+  pets: { name: '🐾 Питомцы', items: [
+    { id: 'p1', name: 'Хомяк', emoji: '🐹', price: 50, desc: 'Пушистый комок' },
+    { id: 'p2', name: 'Кот', emoji: '🐱', price: 300, desc: 'Мурлычет' },
+    { id: 'p3', name: 'Собака', emoji: '🐶', price: 800, desc: 'Верный друг' },
+    { id: 'p4', name: 'Попугай', emoji: '🦜', price: 2000, desc: 'Будет повторять' },
+    { id: 'p5', name: 'Тигр', emoji: '🐯', price: 15000, desc: 'Опасный, но свой' },
+    { id: 'p6', name: 'Панда', emoji: '🐼', price: 50000, desc: 'Редкий гость' },
+    { id: 'p7', name: 'Дракон', emoji: '🐉', price: 300000, desc: 'Легендарный' },
+  ]},
+  titles: { name: '👑 Титулы', items: [
+    { id: 't1', name: 'Новичок', emoji: '🥉', price: 0, desc: 'Все с чего-то начинают' },
+    { id: 't2', name: 'Игрок', emoji: '🎮', price: 500, desc: 'Уже не новичок' },
+    { id: 't3', name: 'Счастливчик', emoji: '🍀', price: 2000, desc: 'Боги удачи с тобой' },
+    { id: 't4', name: 'Профи', emoji: '⭐', price: 10000, desc: 'Опытный' },
+    { id: 't5', name: 'Босс', emoji: '💼', price: 30000, desc: 'Уважение' },
+    { id: 't6', name: 'Король', emoji: '👑', price: 100000, desc: 'Правитель' },
+    { id: 't7', name: 'Император', emoji: '🏆', price: 500000, desc: 'Легенда' },
+  ]},
+  gadgets: { name: '📱 Гаджеты', items: [
+    { id: 'g1', name: 'Кнопочный телефон', emoji: '📞', price: 100, desc: 'Звонит и всё' },
+    { id: 'g2', name: 'Смартфон', emoji: '📱', price: 1000, desc: 'Android' },
+    { id: 'g3', name: 'iPhone', emoji: '📲', price: 5000, desc: 'Тренд' },
+    { id: 'g4', name: 'Ноутбук', emoji: '💻', price: 8000, desc: 'Для работы' },
+    { id: 'g5', name: 'Игровой ПК', emoji: '🖥️', price: 20000, desc: 'RTX ON' },
+    { id: 'g6', name: 'VR-шлем', emoji: '🥽', price: 40000, desc: 'Виртуальная реальность' },
+  ]},
+  clothes: { name: '👗 Одежда', items: [
+    { id: 'cl1', name: 'Футболка', emoji: '👕', price: 100, desc: 'Простая' },
+    { id: 'cl2', name: 'Джинсы', emoji: '👖', price: 500, desc: 'Синие' },
+    { id: 'cl3', name: 'Костюм', emoji: '🤵', price: 3000, desc: 'Деловой' },
+    { id: 'cl4', name: 'Nike', emoji: '👟', price: 8000, desc: 'Limited edition' },
+    { id: 'cl5', name: 'Вечернее платье', emoji: '👗', price: 15000, desc: 'Для особых случаев' },
+    { id: 'cl6', name: 'Корона', emoji: '👑', price: 50000, desc: 'Не для всех' },
+  ]},
+  jewelry: { name: '💍 Украшения', items: [
+    { id: 'j1', name: 'Кольцо', emoji: '💍', price: 500, desc: 'Обычное' },
+    { id: 'j2', name: 'Серьги', emoji: '💎', price: 2000, desc: 'Блестят' },
+    { id: 'j3', name: 'Золотая цепь', emoji: '📿', price: 10000, desc: 'Показная' },
+    { id: 'j4', name: 'Бриллиант', emoji: '💎', price: 50000, desc: 'Карат' },
+    { id: 'j5', name: 'Тиара', emoji: '👑', price: 150000, desc: 'Для королевы' },
+  ]},
+  transport: { name: '✈️ Транспорт', items: [
+    { id: 'tr1', name: 'Лодка', emoji: '🛶', price: 1000, desc: 'Вёсла' },
+    { id: 'tr2', name: 'Скутер', emoji: '🛵', price: 3000, desc: 'По городу' },
+    { id: 'tr3', name: 'Мотоцикл', emoji: '🏍️', price: 15000, desc: 'Скорость' },
+    { id: 'tr4', name: 'Яхта', emoji: '🛥️', price: 80000, desc: 'С палубой' },
+    { id: 'tr5', name: 'Личный самолёт', emoji: '✈️', price: 500000, desc: 'Бизнес-джет' },
+    { id: 'tr6', name: 'Ракета', emoji: '🚀', price: 2000000, desc: 'В космос' },
+  ]},
+  art: { name: '🎨 Искусство', items: [
+    { id: 'a1', name: 'Детский рисунок', emoji: '🖍️', price: 50, desc: 'Наивный' },
+    { id: 'a2', name: 'Постер', emoji: '🖼️', price: 300, desc: 'На стену' },
+    { id: 'a3', name: 'Картина', emoji: '🎨', price: 5000, desc: 'Неизвестный художник' },
+    { id: 'a4', name: 'Скульптура', emoji: '🗿', price: 20000, desc: 'Античная' },
+    { id: 'a5', name: 'Мона Лиза', emoji: '👩‍🎨', price: 1000000, desc: 'Оригинал (шутка)' },
+  ]},
+  business: { name: '🏢 Бизнесы', items: [
+    { id: 'b1', name: 'Ларёк', emoji: '🏪', price: 1000, desc: 'Семечки' },
+    { id: 'b2', name: 'Магазин', emoji: '🏬', price: 5000, desc: 'Пятёрочка' },
+    { id: 'b3', name: 'Кафе', emoji: '☕', price: 15000, desc: 'Уютное' },
+    { id: 'b4', name: 'Ресторан', emoji: '🍽️', price: 50000, desc: 'Мишлен' },
+    { id: 'b5', name: 'Завод', emoji: '🏭', price: 200000, desc: 'Промышленность' },
+    { id: 'b6', name: 'Корпорация', emoji: '🏢', price: 1000000, desc: 'Монополия' },
+  ]},
 };
 
-function saveBalance() { localStorage.setItem('balance', String(S.balance)); }
-function updateBackground() {
-  const map = { bj: 'bj', dk: 'dk', roul: 'roul', slots: 'slots', slots_menu: 'slots', crash: 'crash', dice: 'dice', mines: 'mines' };
-  const bgKey = map[S.screen] || 'menu';
-  document.body.style.backgroundImage = `url('${BACKGROUNDS[bgKey]}')`;
+// ==========================================
+// STATE
+// ==========================================
+function load(key, def) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
+const S = {
+  screen: 'menu',
+  balance: load('balance', 1000),
+  bj: null, dk: null, roul: null, slots: null, crash: null, dice: null, mines: null,
+  stats: load('stats', {
+    games: { bj: 0, dk: 0, roul: 0, slots: 0, crash: 0, dice: 0, mines: 0 },
+    wins: { bj: 0, dk: 0, roul: 0, slots: 0, crash: 0, dice: 0, mines: 0 },
+    totalWins: 0, totalLosses: 0, totalSpent: 0,
+    winStreak: 0, maxWinStreak: 0, loseStreak: 0, maxLoseStreak: 0,
+    bj_blackjacks: 0, roul_number_hits: 0, slots_bonuses: 0,
+    biggestMult: 0, dice_sniper: 0, mines_max: 0,
+    coward: false, all_in_win: false, _allInGame: null,
+  }),
+  achievements: load('achievements', []),
+  inventory: load('inventory', []),
+  equipped: load('equipped', {}),
+};
+function save() {
+  localStorage.setItem('balance', JSON.stringify(S.balance));
+  localStorage.setItem('stats', JSON.stringify(S.stats));
+  localStorage.setItem('achievements', JSON.stringify(S.achievements));
+  localStorage.setItem('inventory', JSON.stringify(S.inventory));
+  localStorage.setItem('equipped', JSON.stringify(S.equipped));
+}
+save();
+
+// ==========================================
+// ACHIEVEMENTS & STATS
+// ==========================================
+function trackPlay(g) { S.stats.games[g] = (S.stats.games[g] || 0) + 1; save(); checkAch(); }
+function trackBet(g, bet) {
+  S.stats.totalSpent += bet;
+  if (bet === S.balance + bet && bet > 0) S.stats._allInGame = g;
+  save(); checkAch();
+}
+function trackWin(g, amount = 0) {
+  S.stats.wins[g] = (S.stats.wins[g] || 0) + 1;
+  S.stats.totalWins++;
+  S.stats.winStreak++; S.stats.maxWinStreak = Math.max(S.stats.maxWinStreak, S.stats.winStreak);
+  S.stats.loseStreak = 0;
+  if (S.stats._allInGame === g) S.stats.all_in_win = true;
+  S.stats._allInGame = null;
+  save(); checkAch();
+}
+function trackLose(g) {
+  S.stats.totalLosses++;
+  S.stats.loseStreak++; S.stats.maxLoseStreak = Math.max(S.stats.maxLoseStreak, S.stats.loseStreak);
+  S.stats.winStreak = 0;
+  S.stats._allInGame = null;
+  save(); checkAch();
+}
+function checkAch() {
+  for (const a of ACHIEVEMENTS) {
+    if (!S.achievements.includes(a.id) && a.check(S.stats)) {
+      S.achievements.push(a.id);
+      S.balance += a.reward;
+      save();
+      notifyAch(a);
+    }
+  }
 }
 
 // ==========================================
-// CARDS
+// CARDS LOGIC
 // ==========================================
 const SUITS = ['♠', '♥', '♦', '♣'];
 const RANKS_36 = ['6','7','8','9','10','J','Q','K','A'];
 const RANKS_52 = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
 const RV = { '6':6,'7':7,'8':8,'9':9,'10':10,'J':11,'Q':12,'K':13,'A':14 };
-
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function makeDeck(ranks) { const d = []; for (const s of SUITS) for (const r of ranks) d.push({ r, s }); return shuffle(d); }
 function suitIsRed(s) { return s === '♥' || s === '♦'; }
-
 function cardEl(card, isHidden = false, isPlayable = false, onClick = '') {
   const colorCls = suitIsRed(card.s) ? 'red' : 'black';
   const playCls = isPlayable ? 'playable' : '';
   const clickAttr = isPlayable ? `onclick="SND.click(); ${onClick}"` : '';
   const flipCls = isHidden ? '' : 'flipped';
-  return `
-    <div class="card-container anim-deal ${playCls}" ${clickAttr}>
-      <div class="card-3d ${flipCls}">
-        <div class="card-face card-back"></div>
-        <div class="card-face card-front ${colorCls}"><span class="rank">${card.r}</span><span class="suit">${card.s}</span></div>
-      </div>
-    </div>
-  `;
+  return `<div class="card-container anim-deal ${playCls}" ${clickAttr}><div class="card-3d ${flipCls}"><div class="card-face card-back"></div><div class="card-face card-front ${colorCls}"><span class="rank">${card.r}</span><span class="suit">${card.s}</span></div></div></div>`;
 }
-
-// BLACKJACK
 function bjValue(hand) { let t = 0, a = 0; for (const c of hand) { if (c.r === 'A') { t += 11; a++; } else if (['J','Q','K'].includes(c.r)) t += 10; else t += parseInt(c.r); } while (t > 21 && a) { t -= 10; a--; } return t; }
 function bjIsBJ(hand) { return hand.length === 2 && bjValue(hand) === 21; }
 function bjStart(bet) {
   SND.click();
   if (bet <= 0 || bet > S.balance) return notify('Ошибка ставки');
-  S.balance -= bet; const deck = makeDeck(RANKS_52);
+  S.balance -= bet; trackBet('bj', bet);
+  const deck = makeDeck(RANKS_52);
   S.bj = { deck, player: [deck.pop(), deck.pop()], dealer: [deck.pop(), deck.pop()], bet, over: false, hideDealer: true, result: '' };
-  SND.card();
+  trackPlay('bj'); SND.card();
   if (bjIsBJ(S.bj.player)) {
-    S.bj.hideDealer = false; S.bj.over = true;
-    if (bjIsBJ(S.bj.dealer)) { S.balance += bet; S.bj.result = 'Ничья (Блекджек)'; SND.lose(); }
+    S.stats.bj_blackjacks++; S.bj.hideDealer = false; S.bj.over = true;
+    if (bjIsBJ(S.bj.dealer)) { S.balance += bet; S.bj.result = 'Ничья (Блекджек)'; }
     else { S.balance += Math.floor(bet * 2.5); S.bj.result = 'Блекджек! Выплата 3:2'; SND.win(); }
+    save();
   }
-  saveBalance(); haptic('heavy'); render();
+  save(); haptic('heavy'); render();
 }
 function bjHit() { if (!S.bj || S.bj.over) return; SND.card(); S.bj.player.push(S.bj.deck.pop()); haptic('light'); if (bjValue(S.bj.player) >= 21) bjFinish(); else render(); }
 function bjStand() { if (S.bj && !S.bj.over) { SND.click(); haptic('light'); bjFinish(); } }
@@ -381,296 +476,183 @@ function bjFinish() {
   const g = S.bj; g.hideDealer = false; SND.card();
   while (bjValue(g.dealer) < 17) g.dealer.push(g.deck.pop());
   const pv = bjValue(g.player), dv = bjValue(g.dealer);
-  if (pv > 21) { g.result = 'Перебор. Вы проиграли'; SND.lose(); }
-  else if (bjIsBJ(g.player) && !bjIsBJ(g.dealer)) { S.balance += Math.floor(g.bet * 2.5); g.result = 'Блекджек!'; SND.win(); }
-  else if (bjIsBJ(g.dealer) && !bjIsBJ(g.player)) { g.result = 'Блекджек у дилера'; SND.lose(); }
-  else if (dv > 21 || pv > dv) { S.balance += g.bet * 2; g.result = 'Вы выиграли!'; SND.win(); }
-  else if (pv < dv) { g.result = 'Вы проиграли'; SND.lose(); }
-  else { S.balance += g.bet; g.result = 'Ничья'; SND.click(); }
-  g.over = true; saveBalance(); haptic('heavy'); render();
+  if (pv > 21) { g.result = 'Перебор. Вы проиграли'; trackLose('bj'); SND.lose(); }
+  else if (bjIsBJ(g.player) && !bjIsBJ(g.dealer)) { S.balance += Math.floor(g.bet * 2.5); g.result = 'Блекджек!'; trackWin('bj'); SND.win(); }
+  else if (bjIsBJ(g.dealer) && !bjIsBJ(g.player)) { g.result = 'Блекджек у дилера'; trackLose('bj'); SND.lose(); }
+  else if (dv > 21 || pv > dv) { S.balance += g.bet * 2; g.result = 'Вы выиграли!'; trackWin('bj'); SND.win(); }
+  else if (pv < dv) { g.result = 'Вы проиграли'; trackLose('bj'); SND.lose(); }
+  else { S.balance += g.bet; g.result = 'Ничья'; }
+  g.over = true; save(); haptic('heavy'); render();
 }
 
 // DURAK
-function dkNew() {
-  const deck = makeDeck(RANKS_36); const trumpCard = deck[deck.length - 1]; const trump = trumpCard.s;
-  const player = deck.splice(-6); const bot = deck.splice(-6);
-  const pt = player.filter(c => c.s === trump).map(c => RV[c.r]).sort((a,b)=>a-b)[0] ?? 99;
-  const bt = bot.filter(c => c.s === trump).map(c => RV[c.r]).sort((a,b)=>a-b)[0] ?? 99;
-  const attacker = pt <= bt ? 'player' : 'bot';
-  return { deck, trump, trumpCard, player, bot, table: [], attacker, defender: attacker === 'player' ? 'bot' : 'player', phase: 'attack', over: false, winner: '' };
-}
-function dkCanBeat(atk, def, trump) { if (atk.s === def.s) return RV[def.r] > RV[atk.r]; return def.s === trump; }
-function dkCanThrow(card, table, defCount) {
-  if (table.length >= 6 || defCount <= 0) return false; if (!table.length) return true;
-  const ranks = new Set(); for (const p of table) { ranks.add(p.atk.r); if (p.def) ranks.add(p.def.r); }
-  return ranks.has(card.r);
-}
-function dkFirstUnbeaten(table) { return table.find(p => !p.def) || null; }
-function dkAllBeaten(table) { return table.every(p => p.def); }
-function dkDraw(state) { for (const pid of [state.attacker, state.defender]) { while (state[pid].length < 6 && state.deck.length) state[pid].push(state.deck.pop()); } }
-function dkCheckWin(state) { if (state.deck.length) return null; if (!state.player.length) return 'player'; if (!state.bot.length) return 'bot'; return null; }
-function dkPlayerAttack(idx) {
-  const g = S.dk; const card = g.player[idx];
-  if (!card || !dkCanThrow(card, g.table, g.bot.length)) return;
-  SND.card(); haptic('medium'); g.player.splice(idx, 1); g.table.push({ atk: card, def: null }); g.phase = 'defend'; runBot(); render();
-}
-function dkPlayerDefend(idx) {
-  const g = S.dk; const unb = dkFirstUnbeaten(g.table);
-  if (!unb) return; const card = g.player[idx];
-  if (!card || !dkCanBeat(unb.atk, card, g.trump)) return;
-  SND.card(); haptic('medium'); g.player.splice(idx, 1); unb.def = card;
-  if (!dkFirstUnbeaten(g.table)) g.phase = 'attack';
-  runBot(); render();
-}
-function dkPlayerTake() {
-  const g = S.dk; if (g.phase !== 'defend') return;
-  SND.card(); haptic('heavy'); for (const p of g.table) { g.player.push(p.atk); if (p.def) g.player.push(p.def); }
-  g.table = []; g.phase = 'attack'; dkDraw(g); runBot(); render();
-}
-function dkPlayerBito() {
-  const g = S.dk; if (!dkAllBeaten(g.table)) return;
-  SND.click(); haptic('light'); g.table = []; [g.attacker, g.defender] = [g.defender, g.attacker];
-  dkDraw(g); runBot(); render();
-}
-function botThrow(g) {
-  const cands = g.bot.filter(c => dkCanThrow(c, g.table, g.player.length));
-  if (!cands.length) return false;
-  const nonTrump = cands.filter(c => c.s !== g.trump); const pool = nonTrump.length ? nonTrump : cands;
-  const best = pool.reduce((a, b) => RV[a.r] <= RV[b.r] ? a : b);
-  if (g.table.length && RV[best.r] >= 12) return false;
-  g.bot.splice(g.bot.indexOf(best), 1); g.table.push({ atk: best, def: null }); g.phase = 'defend'; return true;
-}
-function botDefend(g) {
-  const unb = dkFirstUnbeaten(g.table); if (!unb) return;
-  const valid = g.bot.filter(c => dkCanBeat(unb.atk, c, g.trump));
-  if (!valid.length) {
-    for (const p of g.table) { g.bot.push(p.atk); if (p.def) g.bot.push(p.def); }
-    g.table = []; g.phase = 'attack'; dkDraw(g); return;
-  }
-  const nonTrump = valid.filter(c => c.s !== g.trump); const pool = nonTrump.length ? nonTrump : valid;
-  const best = pool.reduce((a, b) => RV[a.r] <= RV[b.r] ? a : b);
-  g.bot.splice(g.bot.indexOf(best), 1); unb.def = best;
-  if (!dkFirstUnbeaten(g.table)) g.phase = 'attack';
-}
+function dkNew() { const deck = makeDeck(RANKS_36); const trump = deck[deck.length - 1].s; const player = deck.splice(-6); const bot = deck.splice(-6); const attacker = (player.filter(c => c.s === trump).map(c => RV[c.r]).sort((a,b)=>a-b)[0] ?? 99) <= (bot.filter(c => c.s === trump).map(c => RV[c.r]).sort((a,b)=>a-b)[0] ?? 99) ? 'player' : 'bot'; trackPlay('dk'); return { deck, trump, player, bot, table: [], attacker, defender: attacker === 'player' ? 'bot' : 'player', phase: 'attack', over: false, winner: '' }; }
+function dkCanBeat(atk, def, trump) { return atk.s === def.s ? RV[def.r] > RV[atk.r] : def.s === trump; }
+function dkCanThrow(card, table, defCount) { if (table.length >= 6 || defCount <= 0) return false; if (!table.length) return true; const ranks = new Set(); for (const p of table) { ranks.add(p.atk.r); if (p.def) ranks.add(p.def.r); } return ranks.has(card.r); }
+function dkFirstUnbeaten(t) { return t.find(p => !p.def) || null; }
+function dkAllBeaten(t) { return t.every(p => p.def); }
+function dkDraw(s) { for (const pid of [s.attacker, s.defender]) { while (s[pid].length < 6 && s.deck.length) s[pid].push(s.deck.pop()); } }
+function dkCheckWin(s) { if (s.deck.length) return null; if (!s.player.length) return 'player'; if (!s.bot.length) return 'bot'; return null; }
+function dkPlayerAttack(i) { const g = S.dk; const c = g.player[i]; if (!c || !dkCanThrow(c, g.table, g.bot.length)) return; SND.card(); haptic('medium'); g.player.splice(i, 1); g.table.push({ atk: c, def: null }); g.phase = 'defend'; runBot(); render(); }
+function dkPlayerDefend(i) { const g = S.dk; const unb = dkFirstUnbeaten(g.table); if (!unb) return; const c = g.player[i]; if (!c || !dkCanBeat(unb.atk, c, g.trump)) return; SND.card(); haptic('medium'); g.player.splice(i, 1); unb.def = c; if (!dkFirstUnbeaten(g.table)) g.phase = 'attack'; runBot(); render(); }
+function dkPlayerTake() { const g = S.dk; if (g.phase !== 'defend') return; SND.card(); haptic('heavy'); for (const p of g.table) { g.player.push(p.atk); if (p.def) g.player.push(p.def); } g.table = []; g.phase = 'attack'; dkDraw(g); runBot(); render(); }
+function dkPlayerBito() { const g = S.dk; if (!dkAllBeaten(g.table)) return; SND.click(); haptic('light'); g.table = []; [g.attacker, g.defender] = [g.defender, g.attacker]; dkDraw(g); runBot(); render(); }
+function botThrow(g) { const cands = g.bot.filter(c => dkCanThrow(c, g.table, g.player.length)); if (!cands.length) return false; const pool = cands.filter(c => c.s !== g.trump); const pick = (pool.length ? pool : cands).reduce((a, b) => RV[a.r] <= RV[b.r] ? a : b); if (g.table.length && RV[pick.r] >= 12) return false; g.bot.splice(g.bot.indexOf(pick), 1); g.table.push({ atk: pick, def: null }); g.phase = 'defend'; return true; }
+function botDefend(g) { const unb = dkFirstUnbeaten(g.table); if (!unb) return; const valid = g.bot.filter(c => dkCanBeat(unb.atk, c, g.trump)); if (!valid.length) { for (const p of g.table) { g.bot.push(p.atk); if (p.def) g.bot.push(p.def); } g.table = []; g.phase = 'attack'; dkDraw(g); return; } const pool = valid.filter(c => c.s !== g.trump); const pick = (pool.length ? pool : valid).reduce((a, b) => RV[a.r] <= RV[b.r] ? a : b); g.bot.splice(g.bot.indexOf(pick), 1); unb.def = pick; if (!dkFirstUnbeaten(g.table)) g.phase = 'attack'; }
 function runBot() {
   const g = S.dk; let safety = 100;
   while (safety-- > 0) {
-    const w = dkCheckWin(g); if (w) { g.over = true; g.winner = w; return; }
+    const w = dkCheckWin(g); if (w) { g.over = true; g.winner = w; if (w === 'player') { trackWin('dk'); SND.win(); } else { trackLose('dk'); SND.lose(); } return; }
     if (g.attacker === 'player' && g.phase === 'attack') return;
     if (g.defender === 'player' && g.phase === 'defend') return;
-    if (g.phase === 'attack' && g.attacker === 'bot') {
-      if (!botThrow(g)) { g.table = []; [g.attacker, g.defender] = [g.defender, g.attacker]; dkDraw(g); }
-    } else if (g.phase === 'defend' && g.defender === 'bot') botDefend(g);
+    if (g.phase === 'attack' && g.attacker === 'bot') { if (!botThrow(g)) { g.table = []; [g.attacker, g.defender] = [g.defender, g.attacker]; dkDraw(g); } }
+    else if (g.phase === 'defend' && g.defender === 'bot') botDefend(g);
   }
 }
 
 // ROULETTE
 const ROULETTE_RED = [1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
 function roulInit() { SND.click(); S.roul = { betAmount: 100, selected: [], winNumber: null, scanning: false, result: null, winState: false }; render(); }
-function roulAdjustBet(delta) {
-  SND.click(); S.roul.betAmount += delta;
-  if (S.roul.betAmount < 10) S.roul.betAmount = 10;
-  if (S.roul.betAmount > S.balance) S.roul.betAmount = S.balance;
-  render();
-}
-function roulToggleNumber(num) {
-  if (S.roul.scanning) return; SND.click();
-  const idx = S.roul.selected.indexOf(num);
-  if (idx > -1) S.roul.selected.splice(idx, 1);
-  else { if (S.roul.selected.length < 3) S.roul.selected.push(num); else notify('Максимум 3 числа'); }
-  haptic('light'); render();
-}
-function roulStart(betType) {
-  SND.click(); const betAmount = S.roul.betAmount;
-  if (betAmount <= 0 || betAmount > S.balance) return notify('Ошибка ставки');
-  S.balance -= betAmount; saveBalance(); haptic('heavy');
+function roulAdjustBet(d) { SND.click(); S.roul.betAmount = Math.max(10, Math.min(S.balance, S.roul.betAmount + d)); render(); }
+function roulToggleNumber(n) { if (S.roul.scanning) return; SND.click(); const i = S.roul.selected.indexOf(n); if (i > -1) S.roul.selected.splice(i, 1); else { if (S.roul.selected.length < 3) S.roul.selected.push(n); else return notify('Максимум 3'); } haptic('light'); render(); }
+function roulStart(bt) {
+  SND.click(); const bet = S.roul.betAmount;
+  if (bet <= 0 || bet > S.balance) return notify('Ошибка ставки');
+  S.balance -= bet; trackBet('roul', bet); trackPlay('roul');
   S.roul.scanning = true; S.roul.result = null; S.roul.winState = false; S.roul.winNumber = null;
   render();
-
-  let ticks = 0;
-  const interval = setInterval(() => {
-    ticks++; SND.spin();
+  let t = 0;
+  const iv = setInterval(() => {
+    t++; SND.spin();
+    document.querySelectorAll('.roul-cell').forEach(c => c.classList.remove('scanning'));
     const cells = document.querySelectorAll('.roul-cell');
-    if (cells.length) {
-      cells.forEach(c => c.classList.remove('scanning'));
-      const rand = cells[Math.floor(Math.random() * cells.length)];
-      if (rand) rand.classList.add('scanning');
-    }
-    if (ticks > 20) {
-      clearInterval(interval);
-      const winNum = Math.floor(Math.random() * 37); S.roul.winNumber = winNum; S.roul.scanning = false;
-      const isRed = ROULETTE_RED.includes(winNum), isBlack = winNum !== 0 && !isRed;
-      const isEven = winNum !== 0 && winNum % 2 === 0, isOdd = winNum % 2 !== 0;
-      let win = false, payout = 0, payoutStr = '';
-      if (betType === 'red' && isRed) { win = true; payout = betAmount * 2; payoutStr = 'x2'; }
-      if (betType === 'black' && isBlack) { win = true; payout = betAmount * 2; payoutStr = 'x2'; }
-      if (betType === 'even' && isEven) { win = true; payout = betAmount * 2; payoutStr = 'x2'; }
-      if (betType === 'odd' && isOdd) { win = true; payout = betAmount * 2; payoutStr = 'x2'; }
-      if (betType === 'range1' && winNum >= 1 && winNum <= 13) { win = true; payout = betAmount * 3; payoutStr = 'x3'; }
-      if (betType === 'range2' && winNum >= 14 && winNum <= 36) { win = true; payout = Math.floor(betAmount * 1.5); payoutStr = 'x1.5'; }
-      if (betType === 'green' && winNum === 0) { win = true; payout = betAmount * 14; payoutStr = 'x14'; }
-      if (betType === 'numbers' && S.roul.selected.includes(winNum)) { win = true; const mult = 36 / S.roul.selected.length; payout = Math.floor(betAmount * mult); payoutStr = `x${mult.toFixed(0)}`; }
-
-      if (win) { S.balance += payout; S.roul.result = `Выиграло ${winNum}! Ставка сыграла (${payoutStr}). +${payout} 💰`; S.roul.winState = true; SND.win(); haptic('heavy'); }
-      else { S.roul.result = `Выиграло ${winNum}. Вы проиграли.`; S.roul.winState = false; SND.lose(); haptic('rigid'); }
-      saveBalance(); render();
+    if (cells.length) cells[Math.floor(Math.random() * cells.length)].classList.add('scanning');
+    if (t > 20) {
+      clearInterval(iv);
+      const n = Math.floor(Math.random() * 37); S.roul.winNumber = n; S.roul.scanning = false;
+      const isRed = ROULETTE_RED.includes(n), isBlack = n !== 0 && !isRed, isEven = n !== 0 && n % 2 === 0, isOdd = n % 2 !== 0;
+      let win = false, payout = 0, str = '';
+      if (bt === 'red' && isRed) { win = true; payout = bet * 2; str = 'x2'; }
+      if (bt === 'black' && isBlack) { win = true; payout = bet * 2; str = 'x2'; }
+      if (bt === 'even' && isEven) { win = true; payout = bet * 2; str = 'x2'; }
+      if (bt === 'odd' && isOdd) { win = true; payout = bet * 2; str = 'x2'; }
+      if (bt === 'range1' && n >= 1 && n <= 13) { win = true; payout = bet * 3; str = 'x3'; }
+      if (bt === 'range2' && n >= 14 && n <= 36) { win = true; payout = Math.floor(bet * 1.5); str = 'x1.5'; }
+      if (bt === 'green' && n === 0) { win = true; payout = bet * 14; str = 'x14'; }
+      if (bt === 'numbers' && S.roul.selected.includes(n)) { win = true; const m = 36 / S.roul.selected.length; payout = Math.floor(bet * m); str = `x${m.toFixed(0)}`; if (S.roul.selected.length === 1) S.stats.roul_number_hits++; }
+      if (win) { S.balance += payout; S.roul.result = `Выиграло ${n}! (${str}) +${payout} 💰`; S.roul.winState = true; trackWin('roul'); SND.win(); haptic('heavy'); }
+      else { S.roul.result = `Выиграло ${n}. Проигрыш.`; S.roul.winState = false; trackLose('roul'); SND.lose(); haptic('rigid'); }
+      save(); render();
     }
   }, 100);
 }
 
 // SLOTS
-const SLOT_MODES = {
-  classic: { name: '🎰 Классика', symbols: ['🍒', '🍋', '🔔', '💎', '🃏', '⭐'], reels: 3, defaultBet: 100 },
-  mega: { name: '💎 Мега-Слоты', symbols: ['🍎', '🍊', '🍇', '🔔', '💎', '7️⃣'], reels: 5, defaultBet: 200 },
-  lucky: { name: '7️⃣ Счастливая 7', symbols: ['🍒', '🍋', '🅱️', '7️⃣'], reels: 3, defaultBet: 150 }
-};
-function getRandomSymbol(pool) { return pool[Math.floor(Math.random() * pool.length)]; }
-function slotsAdjustBet(delta) {
-  SND.click(); S.slots.betAmount += delta;
-  if (S.slots.betAmount < 10) S.slots.betAmount = 10;
-  if (S.slots.betAmount > S.balance) S.slots.betAmount = S.balance;
-  render();
-}
+const SLOT_MODES = { classic: { name: '🎰 Классика', symbols: ['🍒','🍋','🔔','💎','🃏','⭐'], reels: 3, defaultBet: 100 }, mega: { name: '💎 Мега', symbols: ['🍎','🍊','🍇','🔔','💎','7️⃣'], reels: 5, defaultBet: 200 }, lucky: { name: '7️⃣ Счастливая 7', symbols: ['🍒','🍋','🅱️','7️⃣'], reels: 3, defaultBet: 150 } };
+function getRandomSymbol(p) { return p[Math.floor(Math.random() * p.length)]; }
+function slotsAdjustBet(d) { SND.click(); S.slots.betAmount = Math.max(10, Math.min(S.balance, S.slots.betAmount + d)); render(); }
 function slotsStart() {
-  SND.click(); const mode = S.slots.mode; const config = SLOT_MODES[mode]; const bet = S.slots.betAmount;
-  if (S.balance < bet) return notify(`Недостаточно средств`);
-  S.balance -= bet; saveBalance(); haptic('heavy');
+  SND.click(); const m = S.slots.mode, c = SLOT_MODES[m], bet = S.slots.betAmount;
+  if (bet > S.balance) return notify('Недостаточно средств');
+  S.balance -= bet; trackBet('slots', bet); trackPlay('slots'); SND.spin();
   S.slots.spinning = true; S.slots.result = null; S.slots.winState = false; S.slots.bonus = false;
-  S.slots.reels = Array(config.reels).fill(config.symbols[0]);
-  render();
-
-  let ticks = 0;
-  const interval = setInterval(() => {
-    ticks++; SND.spin();
-    S.slots.reels = S.slots.reels.map(() => getRandomSymbol(config.symbols));
-    document.querySelectorAll('.reel').forEach((el, idx) => { el.innerText = S.slots.reels[idx]; el.classList.add('reel-spinning'); });
-    haptic('light');
-    if (ticks > 15) {
-      clearInterval(interval);
-      document.querySelectorAll('.reel').forEach(el => { el.classList.remove('reel-spinning'); el.classList.add('reel-stop'); });
+  S.slots.reels = Array(c.reels).fill(c.symbols[0]); render();
+  let t = 0;
+  const iv = setInterval(() => {
+    t++; SND.spin();
+    S.slots.reels = S.slots.reels.map(() => getRandomSymbol(c.symbols));
+    document.querySelectorAll('.reel').forEach((el, i) => { el.innerText = S.slots.reels[i]; el.classList.add('reel-spinning'); });
+    if (t > 15) {
+      clearInterval(iv);
+      document.querySelectorAll('.reel').forEach(el => el.classList.remove('reel-spinning'));
       S.slots.spinning = false;
-      const reels = S.slots.reels;
-      if (mode === 'classic') {
-        const [r1, r2, r3] = reels;
-        if (r1 === '⭐' && r2 === '⭐' && r3 === '⭐') { S.slots.bonus = true; SND.bonus(); haptic('heavy'); render(); return; }
-        let payout = 0;
-        if (r1 === r2 && r2 === r3) { if (r1 === '🃏') payout = bet * 10; else if (r1 === '💎') payout = bet * 5; else payout = bet * 3; }
-        else if (r1 === r2 || r2 === r3 || r1 === r3) { payout = Math.floor(bet * 1.5); }
-        applySlotResult(payout, bet);
-      } else if (mode === 'mega') {
-        const counts = {}; reels.forEach(s => counts[s] = (counts[s] || 0) + 1);
-        const maxCount = Math.max(...Object.values(counts)); const winSymbol = Object.keys(counts).find(k => counts[k] === maxCount);
-        let payout = 0;
-        if (maxCount === 5) payout = bet * 50; else if (maxCount === 4) payout = bet * 10; else if (maxCount === 3) payout = bet * 3;
-        applySlotResult(payout, bet, maxCount >= 3 ? winSymbol : null);
-      } else if (mode === 'lucky') {
-        const [r1, r2, r3] = reels; const count7 = reels.filter(r => r === '7️⃣').length;
-        let payout = 0;
-        if (count7 === 3) payout = bet * 50; else if (r1 === '🅱️' && r2 === '🅱️' && r3 === '🅱️') payout = bet * 20;
-        else if (r1 === '🍋' && r2 === '🍋' && r3 === '🍋') payout = bet * 10; else if (r1 === '🍒' && r2 === '🍒' && r3 === '🍒') payout = bet * 5; else if (count7 === 2) payout = bet * 2;
-        applySlotResult(payout, bet);
+      const r = S.slots.reels;
+      if (m === 'classic') {
+        if (r[0] === '⭐' && r[1] === '⭐' && r[2] === '⭐') { S.slots.bonus = true; S.stats.slots_bonuses++; save(); SND.bonus(); render(); return; }
+        let p = 0;
+        if (r[0] === r[1] && r[1] === r[2]) { if (r[0] === '🃏') p = bet * 10; else if (r[0] === '💎') p = bet * 5; else p = bet * 3; }
+        else if (r[0] === r[1] || r[1] === r[2] || r[0] === r[2]) p = Math.floor(bet * 1.5);
+        applySlotResult(p);
+      } else if (m === 'mega') {
+        const cnt = {}; r.forEach(s => cnt[s] = (cnt[s] || 0) + 1);
+        const mx = Math.max(...Object.values(cnt));
+        let p = mx === 5 ? bet * 50 : mx === 4 ? bet * 10 : mx === 3 ? bet * 3 : 0;
+        applySlotResult(p);
+      } else {
+        const c7 = r.filter(x => x === '7️⃣').length;
+        let p = c7 === 3 ? bet * 50 : (r[0] === '🅱️' && r[1] === '🅱️' && r[2] === '🅱️') ? bet * 20 : (r[0] === '🍋' && r[1] === '🍋' && r[2] === '🍋') ? bet * 10 : (r[0] === '🍒' && r[1] === '🍒' && r[2] === '🍒') ? bet * 5 : c7 === 2 ? bet * 2 : 0;
+        applySlotResult(p);
       }
     }
   }, 100);
 }
-function applySlotResult(payout, bet, highlightSymbol = null) {
-  if (payout > 0) { S.balance += payout; S.slots.result = `🎉 Выигрыш: +${payout} монет! ${highlightSymbol ? `Символ ${highlightSymbol} x${payout/bet}` : ''}`; S.slots.winState = true; SND.win(); haptic('heavy'); }
-  else { S.slots.result = 'Повезет в следующий раз!'; S.slots.winState = false; SND.lose(); haptic('rigid'); }
-  saveBalance(); render();
+function applySlotResult(p) {
+  const bet = S.slots.betAmount;
+  if (p > 0) { S.balance += p; S.slots.result = `🎉 Выигрыш: +${p} 💰!`; S.slots.winState = true; trackWin('slots'); SND.win(); }
+  else { S.slots.result = 'Повезет в следующий раз!'; S.slots.winState = false; trackLose('slots'); SND.lose(); }
+  save(); render();
 }
-function slotsBonusPick(idx) {
-  SND.click(); haptic('heavy'); const bet = S.slots.betAmount; const prizes = [bet * 5, bet * 10, bet * 20];
-  const winAmount = prizes[Math.floor(Math.random() * prizes.length)];
-  document.querySelectorAll('.chest').forEach((c, i) => { c.classList.add('opened'); c.innerText = (i === idx) ? `+${winAmount}` : `💨`; });
-  S.balance += winAmount; saveBalance(); SND.win();
-  setTimeout(() => { S.slots.bonus = false; S.slots.result = `БОНУС! Вы нашли сундук с +${winAmount} монет!`; S.slots.winState = true; render(); }, 2000);
+function slotsBonusPick(i) {
+  SND.click(); haptic('heavy'); const bet = S.slots.betAmount, prizes = [bet * 5, bet * 10, bet * 20];
+  const win = prizes[Math.floor(Math.random() * prizes.length)];
+  document.querySelectorAll('.chest').forEach((c, j) => { c.classList.add('opened'); c.innerText = (j === i) ? `+${win}` : `💨`; });
+  S.balance += win; save(); SND.win(); trackWin('slots');
+  setTimeout(() => { S.slots.bonus = false; S.slots.result = `БОНУС! +${win} 💰`; S.slots.winState = true; render(); }, 2000);
 }
 
-// ==========================================
-// CRASH 🚀
-// ==========================================
-function crashInit() { S.crash = { bet: 100, started: false, crashed: false, cashed: false, mult: 1.0, crashPoint: 0, startTime: 0, sessionId: 0 }; render(); }
-function crashAdjustBet(delta) {
-  SND.click(); S.crash.bet += delta;
-  if (S.crash.bet < 10) S.crash.bet = 10;
-  if (S.crash.bet > S.balance) S.crash.bet = S.balance;
-  render();
-}
-function genCrashPoint() {
-  const r = Math.random();
-  if (r < 0.05) return 1.00;
-  const m = 1 / (1 - Math.random() * 0.99);
-  return Math.floor(m * 100) / 100;
-}
+// CRASH
+function crashInit() { SND.click(); S.crash = { bet: 100, started: false, crashed: false, cashed: false, mult: 1.0, crashPoint: 0, startTime: 0, sessionId: 0, result: '' }; render(); }
+function crashAdjustBet(d) { SND.click(); S.crash.bet = Math.max(10, Math.min(S.balance, S.crash.bet + d)); render(); }
+function genCrash() { const r = Math.random(); if (r < 0.05) return 1.00; return Math.floor((1 / (1 - Math.random() * 0.99)) * 100) / 100; }
 function crashStart() {
   SND.click(); const g = S.crash;
   if (g.started || g.crashed || g.cashed) return;
-  if (g.bet <= 0 || g.bet > S.balance) return notify('Ошибка ставки');
-  S.balance -= g.bet; saveBalance();
+  if (g.bet > S.balance) return notify('Недостаточно');
+  S.balance -= g.bet; trackBet('crash', g.bet); trackPlay('crash');
   g.started = true; g.crashed = false; g.cashed = false; g.mult = 1.0;
-  g.crashPoint = genCrashPoint(); g.startTime = Date.now();
-  g.sessionId = Date.now() + Math.random();
+  g.crashPoint = genCrash(); g.startTime = Date.now(); g.sessionId = Date.now() + Math.random();
   haptic('heavy'); render();
-  const sid = g.sessionId;
-  requestAnimationFrame(() => crashTick(sid));
+  requestAnimationFrame(() => crashTick(g.sessionId));
 }
 function crashTick(sid) {
   const g = S.crash;
   if (!g || g.sessionId !== sid || !g.started || g.crashed || g.cashed) return;
-  const elapsed = (Date.now() - g.startTime) / 1000;
-  g.mult = Math.pow(Math.E, elapsed * 0.15);
+  const el = (Date.now() - g.startTime) / 1000;
+  g.mult = Math.pow(Math.E, el * 0.15);
   if (g.mult >= g.crashPoint) {
     g.mult = g.crashPoint; g.crashed = true; g.started = false;
-    SND.crashBoom(); haptic('heavy'); render(); return;
+    SND.crashBoom(); trackLose('crash'); haptic('heavy'); render(); return;
   }
-  const el = document.getElementById('crash-mult');
-  if (el) {
-    el.textContent = g.mult.toFixed(2) + 'x';
-    const color = g.mult < 2 ? '#60a5fa' : g.mult < 5 ? '#34d399' : g.mult < 10 ? '#fbbf24' : '#f87171';
-    el.style.color = color;
-    el.style.textShadow = `0 0 30px ${color}`;
-  }
+  const el1 = document.getElementById('crash-mult');
+  if (el1) { el1.textContent = g.mult.toFixed(2) + 'x'; const c = g.mult < 2 ? '#60a5fa' : g.mult < 5 ? '#34d399' : g.mult < 10 ? '#fbbf24' : '#f87171'; el1.style.color = c; el1.style.textShadow = `0 0 30px ${c}`; }
   const bar = document.getElementById('crash-bar');
   if (bar) bar.style.width = Math.min(100, g.mult / 10 * 100) + '%';
-  if (Math.floor(elapsed * 5) !== Math.floor((elapsed - 0.016) * 5)) SND.crashTick();
+  if (Math.floor(el * 5) !== Math.floor((el - 0.016) * 5)) SND.crashTick();
   requestAnimationFrame(() => crashTick(sid));
 }
 function crashCashout() {
-  const g = S.crash;
-  if (!g || !g.started || g.crashed || g.cashed) return;
-  SND.win(); haptic('heavy');
-  g.cashed = true; g.started = false;
-  const win = Math.floor(g.bet * g.mult);
-  S.balance += win; saveBalance();
+  const g = S.crash; if (!g || !g.started || g.crashed || g.cashed) return;
+  SND.win(); haptic('heavy'); g.cashed = true; g.started = false;
+  const win = Math.floor(g.bet * g.mult); S.balance += win;
+  if (g.mult > S.stats.biggestMult) S.stats.biggestMult = g.mult;
+  if (Math.abs(g.mult - 1.01) < 0.05) S.stats.coward = true;
+  trackWin('crash');
   g.result = `Забрано на ${g.mult.toFixed(2)}x! +${win} 💰`;
   render();
 }
-function crashReset() { SND.click(); S.crash.started = false; S.crash.crashed = false; S.crash.cashed = false; S.crash.mult = 1.0; S.crash.result = ''; render(); }
+function crashReset() { SND.click(); S.crash = { ...S.crash, started: false, crashed: false, cashed: false, mult: 1.0, result: '' }; render(); }
 
-// ==========================================
-// DICE 🎲
-// ==========================================
-function diceInit() { S.dice = { bet: 100, target: 50, over: false, rolling: false, result: null, roll: null, winState: false }; render(); }
-function diceAdjustBet(delta) {
-  SND.click(); S.dice.bet += delta;
-  if (S.dice.bet < 10) S.dice.bet = 10;
-  if (S.dice.bet > S.balance) S.dice.bet = S.balance;
-  render();
-}
-function diceSetTarget(v) {
-  S.dice.target = Math.max(2, Math.min(98, v));
-  render();
-}
+// DICE
+function diceInit() { SND.click(); S.dice = { bet: 100, target: 50, over: false, rolling: false, result: null, roll: null, winState: false }; render(); }
+function diceAdjustBet(d) { SND.click(); S.dice.bet = Math.max(10, Math.min(S.balance, S.dice.bet + d)); render(); }
+function diceSetTarget(v) { S.dice.target = Math.max(2, Math.min(98, v)); render(); }
 function diceToggleOver() { SND.click(); S.dice.over = !S.dice.over; render(); }
 function diceRoll() {
   SND.click(); const g = S.dice;
-  if (g.bet <= 0 || g.bet > S.balance) return notify('Ошибка ставки');
+  if (g.bet > S.balance) return notify('Недостаточно');
   if (g.rolling) return;
-  S.balance -= g.bet; saveBalance();
-  g.rolling = true; g.result = null; g.roll = null; g.winState = false;
-  render();
-  SND.dice(); haptic('medium');
-
+  S.balance -= g.bet; trackBet('dice', g.bet); trackPlay('dice');
+  g.rolling = true; g.result = null; g.roll = null; g.winState = false; render(); SND.dice(); haptic('medium');
   setTimeout(() => {
     const r = Math.floor(Math.random() * 100) + 1;
     const win = g.over ? r > g.target : r <= g.target;
@@ -678,70 +660,42 @@ function diceRoll() {
     const mult = Math.floor((0.99 / chance) * 100) / 100;
     g.rolling = false; g.roll = r;
     if (win) {
-      const payout = Math.floor(g.bet * mult);
-      S.balance += payout; saveBalance();
-      g.result = `Выпало ${r}. Победа! +${payout} 💰 (x${mult})`;
-      g.winState = true; SND.win(); haptic('heavy');
-    } else {
-      g.result = `Выпало ${r}. Проигрыш.`;
-      g.winState = false; SND.lose(); haptic('rigid');
-    }
-    render();
+      const payout = Math.floor(g.bet * mult); S.balance += payout;
+      g.result = `Выпало ${r}. Победа! +${payout} 💰 (x${mult})`; g.winState = true;
+      if (g.target < 10) S.stats.dice_sniper++;
+      trackWin('dice'); SND.win();
+    } else { g.result = `Выпало ${r}. Проигрыш.`; g.winState = false; trackLose('dice'); SND.lose(); }
+    save(); render();
   }, 600);
 }
 
-// ==========================================
-// MINES 💣
-// ==========================================
+// MINES
 const MINE_CONFIGS = [1, 3, 5, 10];
-
-function minesInit() { S.mines = { bet: 100, mineCount: 3, mines: [], revealed: [], active: false, over: false, win: false, result: null, mult: 1.0 }; render(); }
-function minesAdjustBet(delta) {
-  SND.click(); const g = S.mines;
-  if (g.active) return;
-  g.bet += delta;
-  if (g.bet < 10) g.bet = 10;
-  if (g.bet > S.balance) g.bet = S.balance;
-  render();
-}
-function minesSetCount(c) {
-  SND.click(); if (S.mines.active) return;
-  S.mines.mineCount = c; render();
-}
-function minesMultiplier(picks, mines) {
-  if (picks === 0) return 1.0;
-  let m = 1.0;
-  for (let i = 0; i < picks; i++) m *= (25 - i) / (25 - mines - i);
-  return Math.floor(m * 100) / 100;
-}
+function minesInit() { SND.click(); S.mines = { bet: 100, mineCount: 3, mines: [], revealed: [], active: false, over: false, win: false, result: null, mult: 1.0 }; render(); }
+function minesAdjustBet(d) { if (S.mines.active) return; SND.click(); S.mines.bet = Math.max(10, Math.min(S.balance, S.mines.bet + d)); render(); }
+function minesSetCount(c) { if (S.mines.active) return; SND.click(); S.mines.mineCount = c; render(); }
+function minesMult(p, m) { if (p === 0) return 1.0; let r = 1.0; for (let i = 0; i < p; i++) r *= (25 - i) / (25 - m - i); return Math.floor(r * 100) / 100; }
 function minesStart() {
   SND.click(); const g = S.mines;
   if (g.active) return;
-  if (g.bet <= 0 || g.bet > S.balance) return notify('Ошибка ставки');
-  S.balance -= g.bet; saveBalance();
+  if (g.bet > S.balance) return notify('Недостаточно');
+  S.balance -= g.bet; trackBet('mines', g.bet); trackPlay('mines');
   g.active = true; g.over = false; g.win = false; g.revealed = []; g.result = null; g.mult = 1.0;
-  g.mines = [];
-  while (g.mines.length < g.mineCount) {
-    const i = Math.floor(Math.random() * 25);
-    if (!g.mines.includes(i)) g.mines.push(i);
-  }
+  g.mines = []; while (g.mines.length < g.mineCount) { const i = Math.floor(Math.random() * 25); if (!g.mines.includes(i)) g.mines.push(i); }
   haptic('heavy'); render();
 }
-function minesClick(idx) {
+function minesClick(i) {
   const g = S.mines;
-  if (!g.active || g.over || g.revealed.includes(idx)) return;
+  if (!g.active || g.over || g.revealed.includes(i)) return;
   SND.click();
-  if (g.mines.includes(idx)) {
-    g.revealed.push(idx);
-    g.active = false; g.over = true; g.win = false;
-    g.result = `💥 Мина! Вы потеряли ${g.bet} 💰`;
-    SND.boom(); haptic('heavy');
-    render();
+  if (g.mines.includes(i)) {
+    g.revealed.push(i); g.active = false; g.over = true; g.win = false;
+    g.result = `💥 Мина! Потеряно ${g.bet} 💰`;
+    SND.boom(); trackLose('mines'); haptic('heavy'); render();
   } else {
-    g.revealed.push(idx);
-    g.mult = minesMultiplier(g.revealed.length, g.mineCount);
-    haptic('light');
-    render();
+    g.revealed.push(i); g.mult = minesMult(g.revealed.length, g.mineCount);
+    if (g.revealed.length > S.stats.mines_max) S.stats.mines_max = g.revealed.length;
+    haptic('light'); save(); render();
     if (g.revealed.length === 25 - g.mineCount) minesCashout();
   }
 }
@@ -749,25 +703,54 @@ function minesCashout() {
   const g = S.mines;
   if (!g.active || g.over || g.revealed.length === 0) return;
   SND.win(); haptic('heavy');
-  const win = Math.floor(g.bet * g.mult);
-  S.balance += win; saveBalance();
+  const win = Math.floor(g.bet * g.mult); S.balance += win;
   g.active = false; g.over = true; g.win = true;
   g.result = `Забрано! +${win} 💰 (x${g.mult})`;
+  trackWin('mines'); render();
+}
+
+// ==========================================
+// SHOP LOGIC
+// ==========================================
+function getShopItem(id) { for (const cat of Object.values(SHOP_CATEGORIES)) { const item = cat.items.find(i => i.id === id); if (item) return item; } return null; }
+function getItemCategory(id) { for (const [key, cat] of Object.entries(SHOP_CATEGORIES)) { if (cat.items.find(i => i.id === id)) return key; } return null; }
+function buyItem(catKey, itemId) {
+  const item = getShopItem(itemId); if (!item) return;
+  if (S.inventory.includes(itemId)) return;
+  if (S.balance < item.price) return notify('Недостаточно монет');
+  S.balance -= item.price;
+  S.inventory.push(itemId);
+  S.equipped[catKey] = itemId;
+  save(); SND.win(); haptic('heavy'); notify(`Куплено: ${item.name}!`);
   render();
+}
+function equipItem(catKey, itemId) {
+  if (!S.inventory.includes(itemId)) return;
+  S.equipped[catKey] = itemId;
+  save(); SND.click(); haptic('light'); render();
 }
 
 // ==========================================
 // NAVIGATION
 // ==========================================
-function goMenu() { SND.click(); S.screen = 'menu'; S.bj = null; S.dk = null; S.roul = null; S.slots = null; S.crash = null; S.dice = null; S.mines = null; render(); }
+function goMenu() { SND.click(); S.screen = 'menu'; S.bj = S.dk = S.roul = S.slots = S.crash = S.dice = S.mines = null; render(); }
 function openBJ() { SND.click(); S.screen = 'bj'; render(); }
 function openDK() { SND.click(); S.screen = 'dk'; S.dk = dkNew(); render(); }
 function openRoul() { SND.click(); S.screen = 'roul'; roulInit(); }
 function openSlotsMenu() { SND.click(); S.screen = 'slots_menu'; render(); }
-function openSlotGame(mode) { SND.click(); S.screen = 'slots'; S.slots = { mode, betAmount: SLOT_MODES[mode].defaultBet }; render(); }
+function openSlotGame(m) { SND.click(); S.screen = 'slots'; S.slots = { mode: m, betAmount: SLOT_MODES[m].defaultBet }; render(); }
 function openCrash() { SND.click(); S.screen = 'crash'; crashInit(); }
 function openDice() { SND.click(); S.screen = 'dice'; diceInit(); }
 function openMines() { SND.click(); S.screen = 'mines'; minesInit(); }
+function openAch() { SND.click(); S.screen = 'ach'; render(); }
+function openShop(cat = null) { SND.click(); S.screen = cat ? 'shop_cat' : 'shop'; S.shopCat = cat; render(); }
+function openProfile() { SND.click(); S.screen = 'profile'; render(); }
+
+function updateBackground() {
+  const map = { bj: 'bj', dk: 'dk', roul: 'roul', slots: 'slots', slots_menu: 'slots', crash: 'crash', dice: 'dice', mines: 'mines' };
+  const k = map[S.screen] || 'menu';
+  document.body.style.backgroundImage = `url('${BACKGROUNDS[k]}')`;
+}
 
 function render() {
   updateBackground();
@@ -782,6 +765,10 @@ function render() {
   else if (S.screen === 'crash') html = renderCrash();
   else if (S.screen === 'dice') html = renderDice();
   else if (S.screen === 'mines') html = renderMines();
+  else if (S.screen === 'ach') html = renderAch();
+  else if (S.screen === 'shop') html = renderShop();
+  else if (S.screen === 'shop_cat') html = renderShopCat();
+  else if (S.screen === 'profile') html = renderProfile();
   app.innerHTML = html;
 }
 
@@ -789,9 +776,25 @@ function render() {
 // RENDER: MENU
 // ==========================================
 function renderMenu() {
+  const eq = S.equipped;
+  const eqTitle = eq.titles ? getShopItem(eq.titles) : null;
+  const eqHouse = eq.houses ? getShopItem(eq.houses) : null;
+  const eqCar = eq.cars ? getShopItem(eq.cars) : null;
+  const eqPet = eq.pets ? getShopItem(eq.pets) : null;
+  const achCount = S.achievements.length;
+  const achTotal = ACHIEVEMENTS.length;
   return `
-    <div class="menu-header"><h1>NEON CASINO</h1><p>Играй и выигрывай</p></div>
-    <div class="balance-card"><div style="font-size:14px; color:var(--muted); margin-bottom:4px;">Твой баланс</div><div class="balance-val">💰 ${S.balance}</div></div>
+    <div class="menu-header"><h1>NEON CASINO</h1><p>${eqTitle ? eqTitle.name : 'Играй и выигрывай'}</p></div>
+    <div class="balance-card">
+      <div style="font-size:12px; color:var(--muted);">Баланс</div>
+      <div class="balance-val">💰 ${S.balance}</div>
+      ${(eqHouse || eqCar || eqPet) ? `<div class="equipped-bar">${eqHouse ? `<span class="item-badge">${eqHouse.emoji}</span>` : ''}${eqCar ? `<span class="item-badge">${eqCar.emoji}</span>` : ''}${eqPet ? `<span class="item-badge">${eqPet.emoji}</span>` : ''}</div>` : ''}
+    </div>
+    <div class="quick-buttons">
+      <button onclick="openProfile()"><span class="qb-icon">👤</span><span class="qb-label">Профиль</span></button>
+      <button onclick="openAch()"><span class="qb-icon">🏆</span><span class="qb-label">${achCount}/${achTotal}</span></button>
+      <button onclick="openShop()"><span class="qb-icon">🛒</span><span class="qb-label">Магазин</span></button>
+    </div>
     <div class="game-grid">
       <div class="game-card card-bj" onclick="openBJ()"><div class="game-card-bg" style="background-image: url('${BACKGROUNDS.bj}');"></div><div class="game-card-overlay"></div><div class="game-card-content"><div class="game-card-title">🎰 Блекджек</div><div class="game-card-sub">Классика против дилера</div></div></div>
       <div class="game-card card-dk" onclick="openDK()"><div class="game-card-bg" style="background-image: url('${BACKGROUNDS.dk}');"></div><div class="game-card-overlay"></div><div class="game-card-content"><div class="game-card-title">🃏 Дурак</div><div class="game-card-sub">Сразись с умным ботом</div></div></div>
@@ -801,303 +804,233 @@ function renderMenu() {
       <div class="game-card card-dice" onclick="openDice()"><div class="game-card-bg" style="background-image: url('${BACKGROUNDS.dice}');"></div><div class="game-card-overlay"></div><div class="game-card-content"><div class="game-card-title">🎲 Кости</div><div class="game-card-sub">Больше или меньше</div></div></div>
       <div class="game-card card-mines" onclick="openMines()"><div class="game-card-bg" style="background-image: url('${BACKGROUNDS.mines}');"></div><div class="game-card-overlay"></div><div class="game-card-content"><div class="game-card-title">💣 Минное поле</div><div class="game-card-sub">Открывай и забирай</div></div></div>
     </div>
-    <button class="btn" style="margin-top: 24px; font-size: 14px; color: var(--muted); background: transparent; border: 1px dashed var(--muted);" onclick="SND.click(); S.balance=1000;saveBalance();render()">Сбросить баланс</button>
+    <button class="btn" style="margin-top: 16px; font-size: 12px; color: var(--muted); background: transparent; border: 1px dashed var(--muted);" onclick="if(confirm('Сбросить всё?')) { localStorage.clear(); location.reload(); }">Сбросить прогресс</button>
   `;
 }
 
 // ==========================================
-// RENDER: CRASH
+// RENDER: ACHIEVEMENTS
 // ==========================================
-function renderCrash() {
-  const g = S.crash;
-  const header = `<div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>🚀 Краш</span><span>💰 ${S.balance}</span></div>`;
-
-  if (g.crashed) {
-    return `${header}
-      <div class="glass-panel crash-display">
-        <div style="font-size: 72px; margin-bottom: 8px;">💥</div>
-        <div class="crash-multiplier" style="color:#f87171; text-shadow: 0 0 30px #f87171;">${g.mult.toFixed(2)}x</div>
-        <div style="color:#f87171; margin-top: 16px; font-size: 18px; font-weight: 700;">КРАШ</div>
-        <div style="color:var(--muted); margin-top: 8px;">Вы потеряли ${g.bet} 💰</div>
-      </div>
-      <div style="margin-top:20px;"><button class="btn primary" onclick="crashReset()">🔄 Играть снова</button></div>
-    `;
-  }
-
-  if (g.cashed) {
-    return `${header}
-      <div class="glass-panel crash-display">
-        <div style="font-size: 72px; margin-bottom: 8px;">💎</div>
-        <div class="crash-multiplier" style="color:#34d399; text-shadow: 0 0 30px #34d399;">${g.mult.toFixed(2)}x</div>
-        <div style="color:#34d399; margin-top: 16px; font-size: 16px; font-weight: 700;">${g.result}</div>
-      </div>
-      <div style="margin-top:20px;"><button class="btn primary" onclick="crashReset()">🔄 Играть снова</button></div>
-    `;
-  }
-
-  if (g.started) {
-    return `${header}
-      <div class="glass-panel crash-display">
-        <div id="crash-mult" class="crash-multiplier" style="color:#60a5fa; text-shadow: 0 0 30px #60a5fa;">1.00x</div>
-        <div class="crash-bar"><div id="crash-bar" class="crash-bar-fill"></div></div>
-        <div style="color:var(--muted); margin-top: 16px; font-size: 13px;">Заберите до краша!</div>
-      </div>
-      <div style="margin-top:20px;">
-        <button class="btn primary" style="background:linear-gradient(135deg,#f59e0b,#b45309);border-color:#fbbf24;font-size: 22px; padding: 24px; width: 100%;" onclick="crashCashout()">💰 ЗАБРАТЬ</button>
-      </div>
-    `;
-  }
-
-  return `${header}
-    <div class="glass-panel crash-display">
-      <div style="font-size: 72px; margin-bottom: 8px;">🚀</div>
-      <div class="crash-multiplier" style="color:#60a5fa; text-shadow: 0 0 30px #60a5fa;">1.00x</div>
-      <div style="color:var(--muted); margin-top: 16px; font-size: 13px;">Множитель растет. Успей забрать!</div>
-    </div>
-    <div class="bet-controls">
-      <button class="bet-btn" onclick="crashAdjustBet(-50)">-</button>
-      <div style="text-align:center;"><div style="font-size:12px; color:var(--muted);">Ставка</div><div class="bet-val">${g.bet} 💰</div></div>
-      <button class="bet-btn" onclick="crashAdjustBet(50)">+</button>
-    </div>
-    <button class="btn primary" onclick="crashStart()" style="font-size: 20px; padding: 20px;">🚀 СТАРТ</button>
-  `;
-}
-
-// ==========================================
-// RENDER: DICE
-// ==========================================
-function renderDice() {
-  const g = S.dice;
-  const chance = g.over ? (100 - g.target) / 100 : g.target / 100;
-  const mult = Math.floor((0.99 / chance) * 100) / 100;
-  let resultHtml = '';
-  if (g.rolling) {
-    resultHtml = `<div class="dice-result"><div class="dice-number" style="color:var(--primary); animation: pulseGlow 0.5s infinite alternate;">?</div></div>`;
-  } else if (g.roll !== null) {
-    const color = g.winState ? '#34d399' : '#f87171';
-    resultHtml = `<div class="dice-result"><div class="dice-number" style="color:${color}; text-shadow: 0 0 20px ${color};">${g.roll}</div></div>
-      <div class="result-overlay ${g.winState ? 'win' : 'lose'}">${g.result}</div>`;
-  }
-
+function renderAch() {
   return `
-    <div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>🎲 Кости</span><span>💰 ${S.balance}</span></div>
-    <div class="bet-controls">
-      <button class="bet-btn" onclick="diceAdjustBet(-50)">-</button>
-      <div style="text-align:center;"><div style="font-size:12px; color:var(--muted);">Ставка</div><div class="bet-val">${g.bet} 💰</div></div>
-      <button class="bet-btn" onclick="diceAdjustBet(50)">+</button>
+    <div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>🏆 Достижения</span><span>${S.achievements.length}/${ACHIEVEMENTS.length}</span></div>
+    ${ACHIEVEMENTS.map(a => {
+      const unlocked = S.achievements.includes(a.id);
+      const hidden = a.secret && !unlocked;
+      const cls = unlocked ? '' : hidden ? 'secret' : 'locked';
+      return `<div class="ach-item ${cls} ${unlocked ? 'unlocked' : ''}">
+        <div class="ach-icon">${unlocked ? a.emoji : hidden ? '❓' : '🔒'}</div>
+        <div class="ach-info">
+          <div class="ach-name">${hidden ? '???' : a.name}</div>
+          <div class="ach-desc">${hidden ? 'Секретная ачивка' : a.desc}</div>
+        </div>
+        <div class="ach-reward">${unlocked ? '✓' : '+' + a.reward + ' 💰'}</div>
+      </div>`;
+    }).join('')}
+  `;
+}
+
+// ==========================================
+// RENDER: SHOP
+// ==========================================
+function renderShop() {
+  return `
+    <div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>🛒 Магазин</span><span>💰 ${S.balance}</span></div>
+    ${Object.entries(SHOP_CATEGORIES).map(([k, cat]) => {
+      const owned = cat.items.filter(i => S.inventory.includes(i.id)).length;
+      return `<div class="shop-cat" onclick="openShop('${k}')">
+        <div class="shop-cat-icon">${cat.name.split(' ')[0]}</div>
+        <div class="shop-cat-name">${cat.name.slice(cat.name.indexOf(' ') + 1)}</div>
+        <div class="shop-cat-count">${owned}/${cat.items.length}</div>
+      </div>`;
+    }).join('')}
+  `;
+}
+function renderShopCat() {
+  const cat = SHOP_CATEGORIES[S.shopCat]; if (!cat) return goMenu();
+  return `
+    <div class="topbar glass-panel"><button class="btn-icon" onclick="openShop()">←</button><span>${cat.name}</span><span>💰 ${S.balance}</span></div>
+    ${cat.items.map(item => {
+      const owned = S.inventory.includes(item.id);
+      const equipped = S.equipped[S.shopCat] === item.id;
+      const canAfford = S.balance >= item.price;
+      let btn;
+      if (equipped) btn = '<div class="shop-btn equipped">Надето</div>';
+      else if (owned) btn = `<button class="shop-btn equip" onclick="equipItem('${S.shopCat}', '${item.id}')">Надеть</button>`;
+      else if (!canAfford) btn = '<div class="shop-btn disabled">Дорого</div>';
+      else btn = `<button class="shop-btn buy" onclick="buyItem('${S.shopCat}', '${item.id}')">Купить</button>`;
+      const cls = equipped ? 'equipped' : owned ? 'owned' : '';
+      return `<div class="shop-item ${cls}">
+        <div class="shop-item-icon">${item.emoji}</div>
+        <div class="shop-item-info">
+          <div class="shop-item-name">${item.name}</div>
+          <div class="shop-item-desc">${item.desc}</div>
+        </div>
+        ${owned ? '' : `<div class="shop-item-price">${item.price} 💰</div>`}
+        ${btn}
+      </div>`;
+    }).join('')}
+  `;
+}
+
+// ==========================================
+// RENDER: PROFILE
+// ==========================================
+function renderProfile() {
+  const slots = [
+    ['titles', '👑', 'Титул'], ['houses', '🏠', 'Дом'], ['cars', '🚗', 'Машина'],
+    ['pets', '🐾', 'Питомец'], ['gadgets', '📱', 'Гаджет'], ['clothes', '👗', 'Одежда'],
+    ['jewelry', '💍', 'Украшение'], ['transport', '✈️', 'Транспорт'],
+    ['art', '🎨', 'Искусство'], ['business', '🏢', 'Бизнес'],
+  ];
+  return `
+    <div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>👤 Профиль</span><span>💰 ${S.balance}</span></div>
+    <div class="glass-panel profile-card">
+      <div class="profile-title">${S.equipped.titles ? getShopItem(S.equipped.titles).name : 'Игрок'}</div>
+      <div style="color:var(--muted); font-size:12px;">🏆 ${S.achievements.length}/${ACHIEVEMENTS.length} ачивок · 🛒 ${S.inventory.length} предметов</div>
+    </div>
+    <div class="glass-panel" style="padding:16px; margin-bottom:16px;">
+      <div style="font-size:13px; color:var(--muted); font-weight:700; margin-bottom:8px;">📊 Статистика</div>
+      <div class="stats-row"><span>Сыграно партий</span><span>${Object.values(S.stats.games).reduce((a, b) => a + b, 0)}</span></div>
+      <div class="stats-row"><span>Побед / Поражений</span><span>${S.stats.totalWins} / ${S.stats.totalLosses}</span></div>
+      <div class="stats-row"><span>Лучшая серия побед</span><span>${S.stats.maxWinStreak}</span></div>
+      <div class="stats-row"><span>Потрачено на ставки</span><span>${S.stats.totalSpent} 💰</span></div>
+      <div class="stats-row"><span>Лучший множитель</span><span>${S.stats.biggestMult.toFixed(2)}x</span></div>
     </div>
     <div class="glass-panel" style="padding:16px;">
-      <div style="text-align:center; margin-bottom: 8px; color: var(--muted); font-size: 13px;">Цель: <b style="color:#22d3ee;">${g.target}</b> · Множитель: <b style="color:#34d399;">x${mult}</b></div>
-      <input type="range" min="2" max="98" value="${g.target}" oninput="diceSetTarget(parseInt(this.value))">
-      <div style="display: flex; gap: 8px; margin-top: 8px;">
-        <button class="toggle-btn ${!g.over ? 'active' : ''}" style="flex:1;" onclick="if(S.dice.over) diceToggleOver()">⬇️ Меньше ${g.target}</button>
-        <button class="toggle-btn ${g.over ? 'active' : ''}" style="flex:1;" onclick="if(!S.dice.over) diceToggleOver()">⬆️ Больше ${g.target}</button>
+      <div style="font-size:13px; color:var(--muted); font-weight:700; margin-bottom:8px;">👕 Экипировка</div>
+      <div class="profile-equipped">
+        ${slots.map(([k, icon, label]) => {
+          const id = S.equipped[k];
+          const item = id ? getShopItem(id) : null;
+          return `<div class="profile-slot">
+            <div class="profile-slot-icon">${item ? item.emoji : icon}</div>
+            <div style="flex:1;">
+              <div class="profile-slot-label">${label}</div>
+              <div class="profile-slot-value" style="color:${item ? 'var(--text)' : 'var(--muted)'};">${item ? item.name : 'Не куплено'}</div>
+            </div>
+          </div>`;
+        }).join('')}
       </div>
-      ${resultHtml}
     </div>
-    <div style="margin-top:20px;">
-      <button class="btn primary" onclick="diceRoll()" style="width:100%; font-size: 18px; padding: 20px;" ${g.rolling ? 'disabled' : ''}>🎲 БРОСИТЬ</button>
-    </div>
+    <button class="btn primary" style="margin-top:16px;" onclick="openShop()">🛒 В магазин</button>
   `;
 }
 
 // ==========================================
-// RENDER: MINES
+// RENDER: GAMES (краткие версии для экономии места)
 // ==========================================
-function renderMines() {
-  const g = S.mines;
-  const nextMult = minesMultiplier(g.revealed.length + 1, g.mineCount);
-
-  const gridHtml = Array.from({length: 25}, (_, i) => {
-    const revealed = g.revealed.includes(i);
-    const isMine = g.mines && g.mines.includes(i);
-    let cls = '', content = '';
-    if (revealed) {
-      if (isMine) { cls = 'boom'; content = '💥'; }
-      else { cls = 'safe'; content = '💎'; }
-    } else if (g.over && !g.win) {
-      if (isMine) { cls = 'hint'; content = '💣'; }
-    }
-    const disabled = (!g.active || g.over) ? 'disabled' : '';
-    return `<div class="mine-cell ${cls} ${disabled}" onclick="minesClick(${i})">${content}</div>`;
-  }).join('');
-
-  let resultHtml = '';
-  if (g.over) {
-    resultHtml = `<div class="result-overlay ${g.win ? 'win' : 'lose'}">${g.result}</div>`;
-  }
-
-  return `
-    <div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>💣 Минное поле</span><span>💰 ${S.balance}</span></div>
-    <div class="bet-controls">
-      <button class="bet-btn" onclick="minesAdjustBet(-50)">-</button>
-      <div style="text-align:center;"><div style="font-size:12px; color:var(--muted);">Ставка</div><div class="bet-val">${g.bet} 💰</div></div>
-      <button class="bet-btn" onclick="minesAdjustBet(50)">+</button>
-    </div>
-    <div class="mines-count-row">
-      ${MINE_CONFIGS.map(c => `<button class="mines-count-btn ${g.mineCount === c ? 'active' : ''}" onclick="minesSetCount(${c})">${c} 💣</button>`).join('')}
-    </div>
-    <div class="glass-panel" style="padding:12px;">
-      <div class="mines-grid">${gridHtml}</div>
-      ${resultHtml}
-    </div>
-    <div style="margin-top:16px;">
-      ${!g.active && !g.over ? `<button class="btn primary" onclick="minesStart()" style="width:100%; font-size: 18px; padding: 20px;">💣 НАЧАТЬ</button>` : ''}
-      ${g.active ? `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding: 0 8px;">
-          <div style="color:var(--muted); font-size:13px;">Открыто: ${g.revealed.length}/${25 - g.mineCount}</div>
-          <div style="color:#34d399; font-weight:700; font-size:16px;">x${g.mult.toFixed(2)}</div>
-        </div>
-        <button class="btn primary" onclick="minesCashout()" style="width:100%; background:linear-gradient(135deg,#f59e0b,#b45309);border-color:#fbbf24; font-size: 18px; padding: 20px;" ${g.revealed.length === 0 ? 'disabled' : ''}>💰 ЗАБРАТЬ (${Math.floor(g.bet * g.mult)} 💰)</button>
-        <div style="text-align:center; color:var(--muted); font-size:12px; margin-top:8px;">Следующий шаг: x${nextMult.toFixed(2)}</div>
-      ` : ''}
-      ${g.over ? `<button class="btn primary" onclick="minesInit()" style="width:100%; padding: 16px; margin-top: 8px;">🔄 Играть снова</button>` : ''}
-    </div>
-  `;
+function renderBJ() {
+  const g = S.bj;
+  if (!g) return `<div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>Блекджек</span><span>💰 ${S.balance}</span></div><div class="menu"><button class="btn primary" onclick="bjStart(100)">100</button><button class="btn primary" onclick="bjStart(500)">500</button><button class="btn primary" onclick="bjStart(${S.balance})">Ва-банк (${S.balance})</button></div>`;
+  const pv = bjValue(g.player), dv = g.hideDealer ? '?' : bjValue(g.dealer);
+  const res = g.result ? `<div class="result-overlay ${g.result.includes('выиграли') || g.result.includes('Блекджек!') ? 'win' : 'lose'}">${g.result}</div>` : '';
+  return `<div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>Блекджек</span><span>💰 ${S.balance}</span></div>
+    <div class="game-table" style="flex-direction:column;">
+      <div style="width:100%;margin-bottom:20px;"><div class="row-info"><span>🤖 Дилер</span><span class="score-badge">${dv}</span></div><div class="hand">${g.dealer.map((c,i) => cardEl(c, g.hideDealer && i===1)).join('')}</div></div>
+      <div style="width:100%;"><div class="row-info"><span>👤 Вы</span><span class="score-badge">${pv}</span></div><div class="hand">${g.player.map(c => cardEl(c)).join('')}</div></div>
+    </div>${res}
+    <div style="display:flex;gap:10px;margin-top:20px;">${g.over ? `<button class="btn primary" style="flex:1" onclick="bjStart(${g.bet})">🔄 Ещё</button><button class="btn" style="flex:1" onclick="S.bj=null;render()">💵 Ставка</button>` : `<button class="btn primary" style="flex:1;background:linear-gradient(135deg,#10b981,#059669);" onclick="bjHit()">🃏 Взять</button><button class="btn primary" style="flex:1;background:linear-gradient(135deg,#ef4444,#b91c1c);" onclick="bjStand()">✋ Хватит</button>`}</div>`;
 }
-
-// ==========================================
-// RENDER: SLOTS MENU
-// ==========================================
-function renderSlotsMenu() {
-  return `
-    <div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>Выбор автомата</span><span>💰 ${S.balance}</span></div>
-    <div class="menu">
-      ${Object.entries(SLOT_MODES).map(([key, data]) => `
-        <button class="btn primary" style="padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px;" onclick="openSlotGame('${key}')">
-          <div style="font-size: 18px;">${data.name}</div><div style="font-size: 13px; opacity: 0.8; font-weight: normal;">${data.reels} барабана • Мин. ставка: ${data.defaultBet} 💰</div>
-        </button>
-      `).join('')}
-    </div>
-  `;
+function renderDK() {
+  const g = S.dk;
+  if (g.over) { const w = g.winner === 'player'; return `<div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>Дурак</span></div><div class="menu" style="margin-top:40px;"><div class="result-overlay ${w ? 'win' : 'lose'}" style="font-size:24px;">${w ? '🏆 Победа!' : '🤖 Бот победил'}</div><button class="btn primary" onclick="openDK()">Ещё раз</button><button class="btn" onclick="goMenu()">В меню</button></div>`; }
+  const isA = g.attacker === 'player' && g.phase === 'attack', isD = g.defender === 'player' && g.phase === 'defend';
+  const cards = g.player.map((c, i) => { let p = false; if (isA) p = dkCanThrow(c, g.table, g.bot.length); else if (isD) { const u = dkFirstUnbeaten(g.table); p = u && dkCanBeat(u.atk, c, g.trump); } return cardEl(c, false, p, `dkCardClick(${i})`); }).join('');
+  const tbl = g.table.length ? g.table.map(p => `<div class="card-container" style="margin-right:16px;">${cardEl(p.atk)}${p.def ? `<div style="position:absolute;top:10px;left:10px;">${cardEl(p.def)}</div>` : ''}</div>`).join('') : '<div style="color:var(--muted);">Пусто</div>';
+  return `<div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>Козырь: <b style="color:${suitIsRed(g.trump) ? '#f87171' : '#fff'}">${g.trump}</b></span><span style="font-size:13px;color:var(--muted);">Колода: ${g.deck.length}</span></div>
+    <div class="row-info" style="margin-top:16px;"><span>🤖 Бот</span><span class="score-badge">${g.bot.length} карт</span></div>
+    <div class="game-table">${tbl}</div>
+    <div class="row-info"><span>👤 Вы</span><span class="score-badge">${g.player.length} карт</span></div>
+    <div class="hand" style="min-height:100px;">${cards}</div>
+    <div style="margin-top:20px;display:flex;gap:10px;">${isD ? '<button class="btn primary" style="flex:1" onclick="dkPlayerTake()">✋ Взять</button>' : ''}${isA && g.table.length && dkAllBeaten(g.table) ? '<button class="btn primary" style="flex:1" onclick="dkPlayerBito()">✅ Бито</button>' : ''}</div>`;
 }
-
-// ==========================================
-// RENDER: SLOTS
-// ==========================================
-function renderSlots() {
-  const g = S.slots; const config = SLOT_MODES[g.mode];
-  if (!g.reels) {
-    return `
-      <div class="topbar glass-panel"><button class="btn-icon" onclick="openSlotsMenu()">←</button><span>${config.name}</span><span>💰 ${S.balance}</span></div>
-      <div class="menu">
-        <div class="bet-controls"><button class="bet-btn" onclick="slotsAdjustBet(-50)">-</button><div style="text-align:center;"><div style="font-size:12px; color:var(--muted);">Ставка</div><div class="bet-val">${g.betAmount} 💰</div></div><button class="bet-btn" onclick="slotsAdjustBet(50)">+</button></div>
-        <div class="slot-machine">${Array(config.reels).fill('❓').map(s => `<div class="reel">${s}</div>`).join('')}</div>
-        <button class="btn primary" onclick="slotsStart()">Крутить (${g.betAmount} 💰)</button>
-        ${g.mode === 'classic' ? '<p style="text-align:center; color:var(--muted); font-size:12px;">3 ⭐ = БОНУС ИГРА</p>' : ''}
-        ${g.mode === 'mega' ? '<p style="text-align:center; color:var(--muted); font-size:12px;">3, 4 или 5 одинаковых символов = Выигрыш</p>' : ''}
-        ${g.mode === 'lucky' ? '<p style="text-align:center; color:var(--muted); font-size:12px;">Только редкие символы приносят выигрыш!</p>' : ''}
-      </div>
-    `;
-  }
-  let bonusHtml = '';
-  if (g.bonus) bonusHtml = `<div class="bonus-overlay"><h2 style="color:#fbbf24; text-shadow:0 0 10px #fbbf24; text-align:center;">ДЖЕКПОТ!</h2><p style="color:#fff; text-align:center;">Выбери один сундук!</p><div class="chests"><div class="chest" onclick="slotsBonusPick(0)">🎁</div><div class="chest" onclick="slotsBonusPick(1)">🎁</div><div class="chest" onclick="slotsBonusPick(2)">🎁</div></div></div>`;
-  let resultHtml = g.result ? `<div class="result-overlay ${g.winState ? 'win' : 'lose'}">${g.result}</div>` : '';
-  return `
-    ${bonusHtml}<div class="topbar glass-panel"><button class="btn-icon" onclick="openSlotsMenu()">←</button><span>${config.name}</span><span>💰 ${S.balance}</span></div>
-    <div class="glass-panel" style="padding:16px;"><div class="slot-machine">${g.reels.map((sym, i) => `<div class="reel" data-idx="${i}">${sym}</div>`).join('')}</div>${resultHtml}</div>
-    <div class="actions" style="margin-top:20px;">
-      ${!g.spinning && !g.bonus ? `<button class="btn primary" onclick="slotsStart()">Крутить ещё (${g.betAmount} 💰)</button>` : ''}
-      ${!g.spinning && !g.bonus ? `<button class="btn" style="margin-top:10px;" onclick="SND.click(); S.slots=null;render()">В меню слотов</button>` : ''}
-    </div>
-  `;
-}
-
-// ==========================================
-// RENDER: ROULETTE
-// ==========================================
+function dkCardClick(i) { const g = S.dk; if (g.attacker === 'player' && g.phase === 'attack') dkPlayerAttack(i); else if (g.defender === 'player' && g.phase === 'defend') dkPlayerDefend(i); }
 function renderRoul() {
   const g = S.roul;
   if (!g.scanning && g.winNumber === null) {
     let cells = `<div class="roul-cell green ${g.selected.includes(0) ? 'selected' : ''}" onclick="roulToggleNumber(0)">ЗЕРO</div>`;
-    for (let i = 1; i <= 36; i++) { const isRed = ROULETTE_RED.includes(i); const selCls = g.selected.includes(i) ? 'selected' : ''; cells += `<div class="roul-cell ${isRed ? 'red' : 'black'} ${selCls}" onclick="roulToggleNumber(${i})">${i}</div>`; }
-    return `
-      <div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>Рулетка</span><span>💰 ${S.balance}</span></div>
-      <div class="bet-controls"><button class="bet-btn" onclick="roulAdjustBet(-50)">-</button><div style="text-align:center;"><div style="font-size:12px; color:var(--muted);">Ставка</div><div class="bet-val">${g.betAmount} 💰</div></div><button class="bet-btn" onclick="roulAdjustBet(50)">+</button></div>
-      <div class="glass-panel" style="padding:16px;">
-        <div class="roulette-board">${cells}</div>
-        <div style="text-align:center; font-size:12px; color:var(--muted); margin-bottom:8px;">Выберите до 3 чисел, или используйте кнопки ниже</div>
-        <div class="bet-types">
-          <button class="btn primary" style="background:linear-gradient(135deg, #ef4444, #991b1b);" onclick="roulStart('red')">КРАСНОЕ (x2)</button>
-          <button class="btn primary" style="background:linear-gradient(135deg, #334155, #0f172a);" onclick="roulStart('black')">ЧЕРНОЕ (x2)</button>
-          <button class="btn primary" style="background:linear-gradient(135deg, #10b981, #047857);" onclick="roulStart('even')">ЧЕТ (x2)</button>
-          <button class="btn primary" style="background:linear-gradient(135deg, #f59e0b, #b45309);" onclick="roulStart('odd')">НЕЧЕТ (x2)</button>
-          <button class="btn primary" style="background:linear-gradient(135deg, #6366f1, #4338ca);" onclick="roulStart('range1')">1 - 13 (x3)</button>
-          <button class="btn primary" style="background:linear-gradient(135deg, #8b5cf6, #6d28d9);" onclick="roulStart('range2')">14 - 36 (x1.5)</button>
-        </div>
-        ${g.selected.length > 0 ? `<button class="btn primary" style="width:100%; margin-top:8px; background:linear-gradient(135deg, #3b82f6, #1d4ed8);" onclick="roulStart('numbers')">ИГРАТЬ НА ВЫБРАННЫЕ (${g.selected.length} шт.)</button>` : ''}
+    for (let i = 1; i <= 36; i++) { const isRed = ROULETTE_RED.includes(i); cells += `<div class="roul-cell ${isRed ? 'red' : 'black'} ${g.selected.includes(i) ? 'selected' : ''}" onclick="roulToggleNumber(${i})">${i}</div>`; }
+    return `<div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>Рулетка</span><span>💰 ${S.balance}</span></div>
+      <div class="bet-controls"><button class="bet-btn" onclick="roulAdjustBet(-50)">-</button><div style="text-align:center;"><div style="font-size:12px;color:var(--muted);">Ставка</div><div class="bet-val">${g.betAmount} 💰</div></div><button class="bet-btn" onclick="roulAdjustBet(50)">+</button></div>
+      <div class="glass-panel" style="padding:16px;"><div class="roulette-board">${cells}</div>
+      <div class="bet-types">
+        <button class="btn primary" style="background:linear-gradient(135deg,#ef4444,#991b1b);" onclick="roulStart('red')">КРАСНОЕ</button>
+        <button class="btn primary" style="background:linear-gradient(135deg,#334155,#0f172a);" onclick="roulStart('black')">ЧЕРНОЕ</button>
+        <button class="btn primary" style="background:linear-gradient(135deg,#10b981,#047857);" onclick="roulStart('even')">ЧЕТ</button>
+        <button class="btn primary" style="background:linear-gradient(135deg,#f59e0b,#b45309);" onclick="roulStart('odd')">НЕЧЕТ</button>
+        <button class="btn primary" style="background:linear-gradient(135deg,#6366f1,#4338ca);" onclick="roulStart('range1')">1-13 (x3)</button>
+        <button class="btn primary" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);" onclick="roulStart('range2')">14-36 (x1.5)</button>
       </div>
-    `;
+      ${g.selected.length > 0 ? `<button class="btn primary" style="width:100%;margin-top:8px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);" onclick="roulStart('numbers')">ИГРАТЬ (${g.selected.length} числа)</button>` : ''}
+      </div>`;
   }
-  let boardHtml = `<div class="roul-cell green ${g.winNumber === 0 ? 'winner' : ''}">ЗЕРO</div>`;
-  for (let i = 1; i <= 36; i++) { const isRed = ROULETTE_RED.includes(i); const winCls = g.winNumber === i ? 'winner' : ''; boardHtml += `<div class="roul-cell ${isRed ? 'red' : 'black'} ${winCls}">${i}</div>`; }
-  let resultHtml = ''; if (!g.scanning) resultHtml = `<div class="result-overlay ${g.winState ? 'win' : 'lose'}">${g.result}</div>`;
-  return `
-    <div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>Рулетка</span><span>💰 ${S.balance}</span></div>
-    <div class="glass-panel" style="padding:16px;"><div class="roulette-board">${boardHtml}</div>${g.scanning ? '<div style="text-align:center; font-weight:bold; margin-top:20px; color:var(--primary); animation: pulse 1s infinite;">Крутим...</div>' : ''}${resultHtml}</div>
-    <div class="actions" style="margin-top:20px;">${!g.scanning ? `<button class="btn primary" onclick="roulInit()">Играть снова</button>` : ''}</div>
-  `;
+  let cells = `<div class="roul-cell green ${g.winNumber === 0 ? 'winner' : ''}">ЗЕРO</div>`;
+  for (let i = 1; i <= 36; i++) { const isRed = ROULETTE_RED.includes(i); cells += `<div class="roul-cell ${isRed ? 'red' : 'black'} ${g.winNumber === i ? 'winner' : ''}">${i}</div>`; }
+  let res = ''; if (!g.scanning) res = `<div class="result-overlay ${g.winState ? 'win' : 'lose'}">${g.result}</div>`;
+  return `<div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>Рулетка</span><span>💰 ${S.balance}</span></div>
+    <div class="glass-panel" style="padding:16px;"><div class="roulette-board">${cells}</div>${g.scanning ? '<div style="text-align:center;margin-top:20px;color:var(--primary);">Крутим...</div>' : ''}${res}</div>
+    <div style="margin-top:20px;">${!g.scanning ? '<button class="btn primary" onclick="roulInit()">Играть снова</button>' : ''}</div>`;
 }
-
-// ==========================================
-// RENDER: BLACKJACK
-// ==========================================
-function renderBJ() {
-  const g = S.bj;
-  if (!g) return `
-    <div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>Блекджек</span><span>💰 ${S.balance}</span></div>
-    <div class="menu"><h2 style="text-align:center; font-size:18px;">Выбери ставку</h2><button class="btn primary" onclick="bjStart(100)">100</button><button class="btn primary" onclick="bjStart(500)">500</button><button class="btn primary" onclick="bjStart(${S.balance})">Ва-банк (${S.balance})</button></div>
-  `;
-  const pv = bjValue(g.player), dv = g.hideDealer ? '?' : bjValue(g.dealer);
-  let resultHtml = g.result ? `<div class="result-overlay ${g.result.includes('выиграли') || g.result.includes('Блекджек!') ? 'win' : 'lose'}">${g.result}</div>` : '';
-  return `
-    <div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>Блекджек</span><span>💰 ${S.balance}</span></div>
-    <div class="game-table" style="flex-direction: column;">
-      <div style="width: 100%; margin-bottom: 20px;"><div class="row-info"><span>🤖 Дилер</span><span class="score-badge">${dv}</span></div><div class="hand">${g.dealer.map((c,i) => cardEl(c, g.hideDealer && i===1)).join('')}</div></div>
-      <div style="width: 100%;"><div class="row-info"><span>👤 Вы</span><span class="score-badge">${pv}</span></div><div class="hand">${g.player.map(c => cardEl(c)).join('')}</div></div>
-    </div>
-    ${resultHtml}
-    <div class="actions" style="display:flex; gap:10px; margin-top:20px;">
-      ${g.over ? `<button class="btn primary" style="flex:1" onclick="bjStart(${g.bet})">🔄 Ещё (${g.bet})</button><button class="btn" style="flex:1" onclick="SND.click(); S.bj=null;render()">💵 Ставка</button>` : `<button class="btn primary" style="flex:1; background:linear-gradient(135deg, #10b981, #059669); border-color:#34d399;" onclick="bjHit()">🃏 Взять</button><button class="btn primary" style="flex:1; background:linear-gradient(135deg, #ef4444, #b91c1c); border-color:#f87171;" onclick="bjStand()">✋ Хватит</button>`}
-    </div>
-  `;
+function renderSlotsMenu() { return `<div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>Автоматы</span><span>💰 ${S.balance}</span></div><div class="menu">${Object.entries(SLOT_MODES).map(([k, d]) => `<button class="btn primary" style="padding:20px;flex-direction:column;align-items:flex-start;gap:4px;" onclick="openSlotGame('${k}')"><div style="font-size:18px;">${d.name}</div><div style="font-size:12px;opacity:0.8;font-weight:normal;">${d.reels} барабана • Мин. ставка: ${d.defaultBet} 💰</div></button>`).join('')}</div>`; }
+function renderSlots() {
+  const g = S.slots, c = SLOT_MODES[g.mode];
+  if (!g.reels) return `<div class="topbar glass-panel"><button class="btn-icon" onclick="openSlotsMenu()">←</button><span>${c.name}</span><span>💰 ${S.balance}</span></div>
+    <div class="menu"><div class="bet-controls"><button class="bet-btn" onclick="slotsAdjustBet(-50)">-</button><div style="text-align:center;"><div style="font-size:12px;color:var(--muted);">Ставка</div><div class="bet-val">${g.betAmount} 💰</div></div><button class="bet-btn" onclick="slotsAdjustBet(50)">+</button></div>
+    <div class="slot-machine">${Array(c.reels).fill('❓').map(s => `<div class="reel">${s}</div>`).join('')}</div>
+    <button class="btn primary" onclick="slotsStart()">Крутить (${g.betAmount} 💰)</button></div>`;
+  let bonus = g.bonus ? `<div class="bonus-overlay"><h2 style="color:#fbbf24;">ДЖЕКПОТ!</h2><p>Выбери сундук!</p><div class="chests">${[0,1,2].map(i => `<div class="chest" onclick="slotsBonusPick(${i})">🎁</div>`).join('')}</div></div>` : '';
+  let res = g.result ? `<div class="result-overlay ${g.winState ? 'win' : 'lose'}">${g.result}</div>` : '';
+  return `${bonus}<div class="topbar glass-panel"><button class="btn-icon" onclick="openSlotsMenu()">←</button><span>${c.name}</span><span>💰 ${S.balance}</span></div>
+    <div class="glass-panel" style="padding:16px;"><div class="slot-machine">${g.reels.map((s, i) => `<div class="reel" data-idx="${i}">${s}</div>`).join('')}</div>${res}</div>
+    <div style="margin-top:20px;">${!g.spinning && !g.bonus ? `<button class="btn primary" onclick="slotsStart()">Крутить ещё (${g.betAmount} 💰)</button>` : ''}</div>`;
 }
-
-// ==========================================
-// RENDER: DURAK
-// ==========================================
-function renderDK() {
-  const g = S.dk;
-  if (g.over) {
-    const win = g.winner === 'player';
-    return `<div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>Дурак</span></div><div class="menu" style="margin-top: 40px;"><div class="result-overlay ${win ? 'win' : 'lose'}" style="font-size: 24px;">${win ? '🏆 Вы победили!' : '🤖 Бот победил'}</div><button class="btn primary" onclick="openDK()">Играть снова</button><button class="btn" onclick="goMenu()">В меню</button></div>`;
-  }
-  const isMyAttack = g.attacker === 'player' && g.phase === 'attack';
-  const isMyDefend = g.defender === 'player' && g.phase === 'defend';
-  let handCards = g.player.map((c, i) => {
-    let playable = false;
-    if (isMyAttack) playable = dkCanThrow(c, g.table, g.bot.length);
-    else if (isMyDefend) { const unb = dkFirstUnbeaten(g.table); playable = unb && dkCanBeat(unb.atk, c, g.trump); }
-    return cardEl(c, false, playable, `dkCardClick(${i})`);
+function renderCrash() {
+  const g = S.crash;
+  const h = `<div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>🚀 Краш</span><span>💰 ${S.balance}</span></div>`;
+  if (g.crashed) return `${h}<div class="glass-panel crash-display"><div style="font-size:72px;">💥</div><div class="crash-multiplier" style="color:#f87171;">${g.mult.toFixed(2)}x</div><div style="color:#f87171;margin-top:16px;font-weight:700;">КРАШ</div></div><div style="margin-top:20px;"><button class="btn primary" onclick="crashReset()">🔄 Снова</button></div>`;
+  if (g.cashed) return `${h}<div class="glass-panel crash-display"><div style="font-size:72px;">💎</div><div class="crash-multiplier" style="color:#34d399;">${g.mult.toFixed(2)}x</div><div style="color:#34d399;margin-top:16px;font-weight:700;">${g.result}</div></div><div style="margin-top:20px;"><button class="btn primary" onclick="crashReset()">🔄 Снова</button></div>`;
+  if (g.started) return `${h}<div class="glass-panel crash-display"><div id="crash-mult" class="crash-multiplier" style="color:#60a5fa;">1.00x</div><div class="crash-bar"><div id="crash-bar" class="crash-bar-fill"></div></div></div><div style="margin-top:20px;"><button class="btn primary" style="background:linear-gradient(135deg,#f59e0b,#b45309);font-size:22px;padding:24px;width:100%;" onclick="crashCashout()">💰 ЗАБРАТЬ</button></div>`;
+  return `${h}<div class="glass-panel crash-display"><div style="font-size:72px;">🚀</div><div class="crash-multiplier" style="color:#60a5fa;">1.00x</div></div>
+    <div class="bet-controls"><button class="bet-btn" onclick="crashAdjustBet(-50)">-</button><div style="text-align:center;"><div style="font-size:12px;color:var(--muted);">Ставка</div><div class="bet-val">${g.bet} 💰</div></div><button class="bet-btn" onclick="crashAdjustBet(50)">+</button></div>
+    <button class="btn primary" onclick="crashStart()" style="font-size:20px;padding:20px;">🚀 СТАРТ</button>`;
+}
+function renderDice() {
+  const g = S.dice;
+  const chance = g.over ? (100 - g.target) / 100 : g.target / 100;
+  const mult = Math.floor((0.99 / chance) * 100) / 100;
+  let res = ''; if (g.rolling) res = `<div class="dice-result"><div class="dice-number" style="color:var(--primary);">?</div></div>`; else if (g.roll !== null) { const c = g.winState ? '#34d399' : '#f87171'; res = `<div class="dice-result"><div class="dice-number" style="color:${c};">${g.roll}</div></div><div class="result-overlay ${g.winState ? 'win' : 'lose'}">${g.result}</div>`; }
+  return `<div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>🎲 Кости</span><span>💰 ${S.balance}</span></div>
+    <div class="bet-controls"><button class="bet-btn" onclick="diceAdjustBet(-50)">-</button><div style="text-align:center;"><div style="font-size:12px;color:var(--muted);">Ставка</div><div class="bet-val">${g.bet} 💰</div></div><button class="bet-btn" onclick="diceAdjustBet(50)">+</button></div>
+    <div class="glass-panel" style="padding:16px;">
+      <div style="text-align:center;margin-bottom:8px;color:var(--muted);font-size:13px;">Цель: <b style="color:#22d3ee;">${g.target}</b> · x<b style="color:#34d399;">${mult}</b></div>
+      <input type="range" min="2" max="98" value="${g.target}" oninput="diceSetTarget(parseInt(this.value))">
+      <div style="display:flex;gap:8px;margin-top:8px;"><button class="toggle-btn ${!g.over ? 'active' : ''}" style="flex:1;" onclick="if(S.dice.over) diceToggleOver()">⬇️ Меньше</button><button class="toggle-btn ${g.over ? 'active' : ''}" style="flex:1;" onclick="if(!S.dice.over) diceToggleOver()">⬆️ Больше</button></div>
+      ${res}
+    </div>
+    <div style="margin-top:20px;"><button class="btn primary" onclick="diceRoll()" style="width:100%;font-size:18px;padding:20px;" ${g.rolling ? 'disabled' : ''}>🎲 БРОСИТЬ</button></div>`;
+}
+function renderMines() {
+  const g = S.mines;
+  const next = minesMult(g.revealed.length + 1, g.mineCount);
+  const grid = Array.from({ length: 25 }, (_, i) => {
+    const r = g.revealed.includes(i), m = g.mines && g.mines.includes(i);
+    let cls = '', c = '';
+    if (r) { if (m) { cls = 'boom'; c = '💥'; } else { cls = 'safe'; c = '💎'; } }
+    else if (g.over && !g.win && m) { cls = 'hint'; c = '💣'; }
+    const d = (!g.active || g.over) ? 'disabled' : '';
+    return `<div class="mine-cell ${cls} ${d}" onclick="minesClick(${i})">${c}</div>`;
   }).join('');
-  const tableHtml = g.table.length ? g.table.map(p => `<div class="card-container" style="margin-right: 16px;">${cardEl(p.atk)}${p.def ? `<div style="position:absolute; top:10px; left:10px;">${cardEl(p.def)}</div>` : ''}</div>`).join('') : '<div style="color:var(--muted); font-weight:600; font-style:italic;">Стол пуст</div>';
-  return `
-    <div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>Козырь: <b style="color:${suitIsRed(g.trump)?'#f87171':'#fff'}">${g.trump}</b></span><span style="font-size:13px; color:var(--muted)">Колода: ${g.deck.length}</span></div>
-    <div class="row-info" style="margin-top: 16px;"><span>🤖 Бот</span><span class="score-badge">${g.bot.length} карт</span></div>
-    <div class="game-table">${tableHtml}</div>
-    <div class="row-info"><span>👤 Вы</span><span class="score-badge">${g.player.length} карт</span></div>
-    <div class="hand" style="min-height: 100px;">${handCards}</div>
-    <div class="actions" style="margin-top: 20px; display:flex; gap:10px;">
-      ${isMyDefend ? `<button class="btn primary" style="flex:1" onclick="dkPlayerTake()">✋ Взять</button>` : ''}
-      ${isMyAttack && g.table.length && dkAllBeaten(g.table) ? `<button class="btn primary" style="flex:1; background:linear-gradient(135deg, #8b5cf6, #6d28d9);" onclick="dkPlayerBito()">✅ Бито</button>` : ''}
-    </div>
-  `;
-}
-
-function dkCardClick(i) {
-  const g = S.dk;
-  if (g.attacker === 'player' && g.phase === 'attack') dkPlayerAttack(i);
-  else if (g.defender === 'player' && g.phase === 'defend') dkPlayerDefend(i);
+  let res = g.over ? `<div class="result-overlay ${g.win ? 'win' : 'lose'}">${g.result}</div>` : '';
+  return `<div class="topbar glass-panel"><button class="btn-icon" onclick="goMenu()">←</button><span>💣 Мины</span><span>💰 ${S.balance}</span></div>
+    <div class="bet-controls"><button class="bet-btn" onclick="minesAdjustBet(-50)">-</button><div style="text-align:center;"><div style="font-size:12px;color:var(--muted);">Ставка</div><div class="bet-val">${g.bet} 💰</div></div><button class="bet-btn" onclick="minesAdjustBet(50)">+</button></div>
+    <div class="mines-count-row">${MINE_CONFIGS.map(c => `<button class="mines-count-btn ${g.mineCount === c ? 'active' : ''}" onclick="minesSetCount(${c})">${c} 💣</button>`).join('')}</div>
+    <div class="glass-panel" style="padding:12px;"><div class="mines-grid">${grid}</div>${res}</div>
+    <div style="margin-top:16px;">
+      ${!g.active && !g.over ? `<button class="btn primary" onclick="minesStart()" style="width:100%;font-size:18px;padding:20px;">💣 НАЧАТЬ</button>` : ''}
+      ${g.active ? `<div style="display:flex;justify-content:space-between;padding:0 8px;margin-bottom:12px;"><div style="color:var(--muted);font-size:13px;">Открыто: ${g.revealed.length}/${25 - g.mineCount}</div><div style="color:#34d399;font-weight:700;">x${g.mult.toFixed(2)}</div></div><button class="btn primary" onclick="minesCashout()" style="width:100%;background:linear-gradient(135deg,#f59e0b,#b45309);padding:20px;" ${g.revealed.length === 0 ? 'disabled' : ''}>💰 ЗАБРАТЬ (${Math.floor(g.bet * g.mult)} 💰)</button><div style="text-align:center;color:var(--muted);font-size:12px;margin-top:8px;">Следующий: x${next.toFixed(2)}</div>` : ''}
+      ${g.over ? `<button class="btn primary" onclick="minesInit()" style="width:100%;padding:16px;margin-top:8px;">🔄 Снова</button>` : ''}
+    </div>`;
 }
 
 render();
